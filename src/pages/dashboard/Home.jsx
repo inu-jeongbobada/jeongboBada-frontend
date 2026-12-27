@@ -103,9 +103,9 @@ function Main() {
           <h1>DIVE INTO INFORMATION</h1>
           <p className={styles.heroSubTitle}>Discover, Connect, Explore</p>
           <p className={styles.heroDescription}>
-            Endless information, countless possibilities.
+            Endless information, countless possibilities
             <br />
-            Take a deeper look and find something new.
+            Take a deeper look and find something new
           </p>
 
           <button
@@ -122,7 +122,7 @@ function Main() {
         <div className={styles.container}>
           <div className={styles.shortcutTitle}>
             <h2>정보바다에 처음 오셨나요?</h2>
-            <p>학생들이 자주 찾는 서비스예요.</p>
+            <p>학생들이 자주 찾는 서비스예요</p>
           </div>
 
           <div className={styles.shortcutList}>
@@ -231,7 +231,7 @@ function Main() {
             <h2>
               <span>새로운 공지</span>를 확인하세요
             </h2>
-            <p>정보바다의 새로운 소식과 주요 안내사항을 한눈에 확인하세요.</p>
+            <p>정보바다의 새로운 소식과 주요 안내사항을 한눈에 확인하세요</p>
           </div>
 
           <div className={styles.slider}>
@@ -295,10 +295,9 @@ function Main() {
       <footer className={styles.footer}>
         <img src={logoImg} className={styles.footerLogo} />
         <p>
-          본 사이트는 인천대학교 학생들이 제작한 비공식 학과 정보 서비스입니다.
+          본 사이트는 인천대학교 학생들이 제작한 비공식 학과 정보 서비스입니다
           <br />
-          사이트에 제공되는 학사·행정 정보는 학교 및 학과 공식 채널과
-          동일합니다.
+          사이트에 제공되는 학사·행정 정보는 학교 및 학과 공식 채널과 동일합니다
         </p>
       </footer>
     </div>

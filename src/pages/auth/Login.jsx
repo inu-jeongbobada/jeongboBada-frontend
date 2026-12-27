@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Eye, EyeOff, AlertTriangle, CheckCircle2 } from "lucide-react";
 
 import { login } from "../../api/auth";
+import { setResubmitPassword } from "../../utils/resubmitCredential";
 
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -170,6 +171,8 @@ function Login() {
     if (status === 403 && code === "VERIFICATION_REJECTED") {
       setVerificationModal({
         type: "rejected",
+        studentId,
+        password,
         nickname: data?.data?.nickname ?? "",
         rejectionReason: data?.data?.rejectionReason ?? "",
       });
@@ -487,9 +490,10 @@ function Login() {
           rejectionReason={verificationModal.rejectionReason}
           onClose={() => setVerificationModal(null)}
           onResubmit={() => {
+            setResubmitPassword(verificationModal.password);
             navigate("/verification/resubmit", {
               state: {
-                studentId,
+                studentId: verificationModal.studentId,
                 nickname: verificationModal.nickname,
                 rejectionReason: verificationModal.rejectionReason,
               },
