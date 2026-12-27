@@ -4,6 +4,7 @@ import { Eye, EyeOff, AlertTriangle, CheckCircle2 } from "lucide-react";
 
 import { login } from "../../api/auth";
 import { setResubmitPassword } from "../../utils/resubmitCredential";
+import logError from "../../utils/logError";
 
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -325,7 +326,7 @@ function Login() {
 
       navigate("/", { replace: true });
     } catch (error) {
-      console.error("로그인 실패:", error);
+      logError("로그인 실패:", error);
 
       if (error.message === "INVALID_LOGIN_RESPONSE") {
         setNotice({

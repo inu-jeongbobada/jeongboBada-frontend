@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import logError from "../utils/logError";
+
 // 비동기 함수를 실행해서 { data, status } 반환 (status: loading | done | error)
 // fetcher(signal): 요청 함수. 화면을 벗어나거나 deps가 바뀌면 signal로 이전 요청을 취소함
 // getCached(): 캐시된 데이터가 있으면 반환. 있으면 요청 없이 바로 표시 (로딩 문구 깜빡임 방지)
@@ -18,7 +20,7 @@ export default function useFetch(fetcher, deps, getCached) {
       })
       .catch((err) => {
         if (controller.signal.aborted) return;
-        console.error("데이터 불러오기 실패:", err);
+        logError("데이터 불러오기 실패:", err);
         setResult({ key, data: null, status: "error" });
       });
 

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { signup, checkNickname } from "../../api/auth";
+import logError from "../../utils/logError";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import styles from "./Signup.module.css";
@@ -157,7 +158,7 @@ export default function Signup() {
       if (requestId !== nicknameRequest.current) return;
 
       setNicknameStatus("error");
-      console.error("닉네임 중복 확인 실패", error);
+      logError("닉네임 중복 확인 실패", error);
     }
   };
 
@@ -274,7 +275,7 @@ export default function Signup() {
       setComplete(true);
       setErrors({});
     } catch (error) {
-      console.error("회원가입 실패", error);
+      logError("회원가입 실패", error);
 
       const status = error.response?.status;
       const data = error.response?.data;
