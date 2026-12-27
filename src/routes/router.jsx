@@ -9,6 +9,7 @@ import VerificationResubmit from "../pages/auth/VerificationResubmit";
 import ProfessorList from "../pages/professor/ProfessorList";
 import ProfessorDetail from "../pages/professor/ProfessorDetail";
 import AdminRoutes from "../pages/admin/AdminRoutes";
+import OfflineModal from "../components/common/OfflineModal";
 import ScrollManager from "../components/common/ScrollManager";
 import Course from "../pages/course/Course";
 import CourseList from "../pages/course/CourseList";
@@ -19,6 +20,7 @@ function Layout() {
     <>
       <ScrollManager />
       <Outlet />
+      <OfflineModal />
     </>
   );
 }
