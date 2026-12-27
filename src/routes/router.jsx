@@ -9,14 +9,18 @@ import VerificationResubmit from "../pages/auth/VerificationResubmit";
 import ProfessorList from "../pages/professor/ProfessorList";
 import ProfessorDetail from "../pages/professor/ProfessorDetail";
 import AdminRoutes from "../pages/admin/AdminRoutes";
+import OfflineModal from "../components/common/OfflineModal";
 import ScrollManager from "../components/common/ScrollManager";
 import Course from "../pages/course/Course";
+import CourseList from "../pages/course/CourseList";
+import CourseDetail from "../pages/course/CourseDetail";
 
 function Layout() {
   return (
     <>
       <ScrollManager />
       <Outlet />
+      <OfflineModal />
     </>
   );
 }
@@ -34,6 +38,8 @@ const router = createBrowserRouter([
       { path: "/professor/:id", element: <ProfessorDetail /> },
       { path: "/admin/*", element: <AdminRoutes /> },
       { path: "/course", element: <Course /> },
+      { path: "/course/list", element: <CourseList /> },
+      { path: "/course/:id", element: <CourseDetail /> },
       { path: "/verification/resubmit", element: <VerificationResubmit /> },
     ],
   },

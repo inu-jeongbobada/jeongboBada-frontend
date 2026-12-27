@@ -1,0 +1,118 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(100% - 48px, 508px);
+  height: fit-content;
+  margin: auto;
+  padding: 40px 36px 34px;
+  border: 0;
+  outline: none;
+  background: #fff;
+  color: #111;
+  box-sizing: border-box;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+/* 공용 헤더(56px)는 어둡게 덮지 않음 */
+.belowHeader::backdrop {
+  top: 56px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ebebeb;
+  color: #333;
+}
+
+.title {
+  margin: 22px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.spinner {
+  display: block;
+  width: 52px;
+  height: 52px;
+  margin: 32px auto 0;
+  fill: #222;
+  animation: spin 1.2s steps(12) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 6s;
+  }
+}
+
+@media (max-width: 520px) {
+  .dialog {
+    padding: 28px 24px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .desc {
+    font-size: 13px;
+  }
+}
+
+/* 가로로 돌린 휴대폰처럼 세로가 짧은 화면 */
+@media (max-height: 480px) {
+  .dialog {
+    padding: 20px 24px;
+  }
+
+  .belowHeader {
+    top: 56px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .title {
+    margin: 12px 0 4px;
+    font-size: 18px;
+  }
+
+  .desc {
+    font-size: 13px;
+  }
+
+  .spinner {
+    width: 36px;
+    height: 36px;
+    margin-top: 16px;
+  }
+}
