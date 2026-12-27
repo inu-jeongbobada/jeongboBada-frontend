@@ -15,6 +15,7 @@ import logoImg from "../assets/logo.png";
 
 import { getMeCached, clearMeCache } from "../api/admin";
 import { logout } from "../api/auth";
+import logError from "../utils/logError";
 
 function Header() {
   const navigate = useNavigate();
@@ -79,7 +80,7 @@ function Header() {
     try {
       await logout(refreshToken);
     } catch (error) {
-      console.error("로그아웃 요청 실패:", error);
+      logError("로그아웃 요청 실패:", error);
     } finally {
       localStorage.removeItem("accessToken");
       localStorage.removeItem("refreshToken");
