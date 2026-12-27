@@ -12,6 +12,7 @@ import AdminRoutes from "../pages/admin/AdminRoutes";
 import ScrollManager from "../components/common/ScrollManager";
 import Course from "../pages/course/Course";
 import CourseList from "../pages/course/CourseList";
+import CourseDetail from "../pages/course/CourseDetail";
 
 function Layout() {
   return (
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: "/admin/*", element: <AdminRoutes /> },
       { path: "/course", element: <Course /> },
       { path: "/course/list", element: <CourseList /> },
+      { path: "/course/:id", element: <CourseDetail /> },
       { path: "/verification/resubmit", element: <VerificationResubmit /> },
     ],
   },

@@ -48,7 +48,6 @@ export default function CourseList() {
   const { keyword, grade, credits, type, professor, sort } = readSearchParams(searchParams);
 
   const [input, setInput] = useState(keyword);
-  const [selectedId, setSelectedId] = useState(null); // 클릭한 강의 카드 강조
 
   // 검색바가 헤더 아래에 고정됐는지 확인
   const stickSentinelRef = useRef(null);
@@ -170,11 +169,7 @@ export default function CourseList() {
               <ul className={styles.list}>
                 {courses.map((course) => (
                   <li key={course.id}>
-                    <CourseCard
-                      course={course}
-                      isSelected={selectedId === course.id}
-                      onSelect={() => setSelectedId(course.id)}
-                    />
+                    <CourseCard course={course} />
                   </li>
                 ))}
               </ul>

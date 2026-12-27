@@ -1,0 +1,60 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrow,
+.side {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  color: #555;
+}
+
+.side {
+  min-width: 52px;
+  height: 36px;
+  padding: 0 4px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.side:hover,
+.arrow:hover {
+  color: #333;
+}
+
+.current {
+  min-width: 64px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  text-align: center;
+}
+
+.arrow:focus-visible,
+.side:focus-visible {
+  outline: 2px solid #3b7ddd;
+  outline-offset: 2px;
+}
+
+/* 좁은 화면: 양옆 이름은 숨기고 ‹ 현재 › 만 (화살표로 넘김) */
+@media (max-width: 420px) {
+  .side {
+    display: none;
+  }
+
+  .current {
+    min-width: 56px;
+    font-size: 16px;
+  }
+}

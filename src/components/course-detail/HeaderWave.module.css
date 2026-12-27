@@ -1,0 +1,49 @@
+.wave {
+  position: relative;
+  height: 56px;
+  overflow: hidden;
+}
+
+/* 화면 2배 너비의 물결을 왼쪽으로 절반씩 계속 옮김 */
+.lightLayer,
+.bandLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation: flow linear infinite;
+}
+
+.lightLayer {
+  animation-duration: 4s;
+  animation-direction: reverse;
+}
+
+.bandLayer {
+  animation-duration: 6s;
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 멈춘 물결을 보여 줌 */
+@media (prefers-reduced-motion: reduce) {
+  .lightLayer,
+  .bandLayer {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .wave {
+    height: 40px;
+  }
+}

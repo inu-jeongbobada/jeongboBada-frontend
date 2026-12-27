@@ -1,0 +1,191 @@
+.card {
+  padding: 18px 20px;
+  border: 1px solid #ccc;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.info {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.content {
+  margin: 16px 0 12px;
+  white-space: pre-line; /* 후기에 쓴 줄바꿈 그대로 보여 주기 */
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.bottom {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actionButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 100px; /* 신고·공감 상자 크기를 맞춤 (공감 두 자리 수까지 같은 폭) */
+  height: 36px;
+  padding: 0 8px 0 14px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.actionButton svg {
+  color: #555;
+}
+
+.actionButton:hover:not(:disabled) {
+  background: #e5e5e5;
+}
+
+.actionButton:focus-visible {
+  outline: 2px solid #3b7ddd;
+  outline-offset: 2px;
+}
+
+/* 신고 창이 떠 있는 동안 눌린 상태 */
+.pressed {
+  background: #e5e5e5;
+}
+
+.actionButton:disabled {
+  color: #aaa;
+  cursor: default;
+}
+
+/* 내 후기의 공감 수 (누를 수 없는 글자) */
+.likeCount {
+  box-sizing: border-box;
+  cursor: default;
+}
+
+.actionButton.likeCount:hover {
+  background: #fff;
+}
+
+.hiddenIcon {
+  visibility: hidden;
+}
+
+.ownerActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.dark {
+  border-color: #333;
+  background: #333;
+  color: #fff;
+}
+
+.dark svg {
+  color: #fff;
+}
+
+.dark:hover:not(:disabled) {
+  background: #111;
+}
+
+.liked svg {
+  color: #e5484d;
+}
+
+/* 낮은 카드 (후기 전체 목록 창): 버튼을 모두 윗줄에 */
+.compactActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.compact {
+  padding: 12px 16px;
+}
+
+.compact .top {
+  align-items: center;
+}
+
+.compact .info {
+  margin: 0;
+}
+
+.compact .content {
+  margin: 8px 0 0;
+}
+
+.compact .actionButton {
+  height: 32px;
+}
+
+.compact .ownerActions {
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 16px;
+  }
+
+  .compact {
+    padding: 12px 14px;
+  }
+
+  .compact .top {
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .compactActions {
+    align-self: flex-end;
+  }
+
+  .compact .content {
+    margin-top: 6px;
+  }
+
+  .compact .actionButton {
+    min-width: 84px;
+    height: 30px;
+    padding: 0 8px 0 12px;
+    font-size: 13px;
+  }
+
+  .top {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .top > button,
+  .ownerActions {
+    align-self: flex-end;
+  }
+
+  .info {
+    font-size: 13px;
+  }
+}
