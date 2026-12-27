@@ -188,7 +188,7 @@ function Header() {
                       type="button"
                       onClick={() => {
                         setProfileOpen(false);
-                        navigate("/reset-password");
+                        navigate("/password-reset");
                       }}
                     >
                       <Sun size={17} />
