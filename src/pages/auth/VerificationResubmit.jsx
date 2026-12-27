@@ -12,9 +12,15 @@ import {
 } from "lucide-react";
 
 import { resubmitVerification } from "../../api/auth";
+import {
+  clearResubmitPassword,
+  getResubmitPassword,
+} from "../../utils/resubmitCredential";
+import { openSupportChat } from "../../utils/support";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import VerificationGuideModal from "../../components/verification/VerificationGuideModal";
+import VerificationStatusModal from "../../components/verification/VerificationStatusModal";
 import styles from "./VerificationResubmit.module.css";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -29,6 +35,10 @@ export default function VerificationResubmit() {
   const studentId = location.state?.studentId ?? "";
   const nickname = location.state?.nickname ?? "";
   const rejectionReason = location.state?.rejectionReason ?? "";
+
+  // 로그인 시 입력한 비밀번호 (본인 확인용, 페이지를 벗어나면 제거)
+  const [password] = useState(getResubmitPassword);
+  useEffect(() => clearResubmitPassword, []);
 
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");
@@ -47,7 +57,10 @@ export default function VerificationResubmit() {
 
   const [loading, setLoading] = useState(false);
   const [complete, setComplete] = useState(false);
-  const [submittedEmail, setSubmittedEmail] = useState("");
+
+  // 제출 후 승인 대기 모달
+  const [showPending, setShowPending] = useState(false);
+  const [requestedAt, setRequestedAt] = useState(null);
 
   const selectFile = (selectedFile) => {
     if (!selectedFile) return;
@@ -87,7 +100,7 @@ export default function VerificationResubmit() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (loading || !file || !studentId) return;
+    if (loading || !file || !studentId || !password) return;
 
     setLoading(true);
     setServerError("");
@@ -95,12 +108,15 @@ export default function VerificationResubmit() {
     try {
       const result = await resubmitVerification({
         studentId,
+        password,
         file,
       });
 
-      const email = result?.data?.email;
-
-      setSubmittedEmail(email ?? "");
+      // 응답에 신청일이 없으면 오늘 날짜(YYYY-MM-DD) 사용
+      setRequestedAt(
+        result?.data?.requestedAt ?? new Date().toLocaleDateString("sv-SE"),
+      );
+      setShowPending(true);
       setComplete(true);
     } catch (error) {
       const status = error.response?.status;
@@ -134,7 +150,7 @@ export default function VerificationResubmit() {
   };
 
   // 로그인 반려 모달을 거치지 않고 직접 들어오거나 새로고침한 경우
-  if (!studentId) {
+  if (!studentId || !password) {
     return <Navigate to="/login" replace />;
   }
 
@@ -150,11 +166,7 @@ export default function VerificationResubmit() {
 
           <h1>서류를 다시 제출했어요</h1>
 
-          <p>
-            운영진이 새 서류를 확인한 뒤 1~2일 안에 결과를 알려드려요
-            <br />
-            결과는 <strong>{submittedEmail}</strong>로 알려드릴게요
-          </p>
+          <p>운영진이 새 서류를 확인한 뒤 1~2일 안에 승인해드려요</p>
 
           <button
             type="button"
@@ -170,6 +182,14 @@ export default function VerificationResubmit() {
         </main>
 
         <Footer />
+
+        {showPending && (
+          <VerificationStatusModal
+            type="pending"
+            requestedAt={requestedAt}
+            onClose={() => setShowPending(false)}
+          />
+        )}
       </div>
     );
   }
@@ -314,7 +334,7 @@ export default function VerificationResubmit() {
           <button
             type="submit"
             className={styles.submitButton}
-            disabled={!file || !studentId || loading}
+            disabled={!file || loading}
           >
             {loading ? "제출 중..." : "다시 제출하기"}
           </button>
@@ -323,7 +343,7 @@ export default function VerificationResubmit() {
             도움이 필요하신가요?
             <button
               type="button"
-              onClick={() => window.alert("문의 링크를 준비 중입니다.")}
+              onClick={openSupportChat}
             >
               <MessageCircle size={16} />
               카카오톡 오픈채팅 문의

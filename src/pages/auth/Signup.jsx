@@ -370,11 +370,7 @@ export default function Signup() {
 
           <h1>가입 신청이 완료되었어요</h1>
 
-          <p>
-            운영진이 서류를 확인한 뒤 1~2일 안에 승인해드려요
-            <br />
-            승인 결과는 <strong>{values.email}</strong> 로 알려드릴게요
-          </p>
+          <p>운영진이 서류를 확인한 뒤 1~2일 안에 승인해드려요</p>
 
           <button
             type="button"

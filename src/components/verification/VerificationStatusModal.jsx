@@ -1,4 +1,5 @@
 import { Clock3, AlertTriangle, X, MessageCircle } from "lucide-react";
+import { openSupportChat } from "../../utils/support";
 import styles from "./VerificationStatusModal.module.css";
 
 export default function VerificationStatusModal({
@@ -74,10 +75,7 @@ export default function VerificationStatusModal({
           <button
             type="button"
             className={styles.contactButton}
-            onClick={() => {
-              // TODO: 실제 카카오톡 오픈채팅 URL 연결
-              window.alert("문의 링크를 준비 중입니다.");
-            }}
+            onClick={openSupportChat}
           >
             <MessageCircle size={18} />
             카카오톡 오픈채팅 문의

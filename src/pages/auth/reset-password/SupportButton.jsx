@@ -1,5 +1,5 @@
 import { MessageCircle } from "lucide-react";
-import { SUPPORT_URL } from "./constants";
+import { openSupportChat } from "../../../utils/support";
 import styles from "../ResetPw.module.css";
 
 export default function SupportButton({
@@ -9,11 +9,7 @@ export default function SupportButton({
     <button
       type="button"
       className={styles.supportButton}
-      onClick={() => {
-        if (SUPPORT_URL) {
-          window.open(SUPPORT_URL, "_blank", "noopener,noreferrer");
-        }
-      }}
+      onClick={openSupportChat}
     >
       <MessageCircle size={17} />
       {children}
