@@ -1,0 +1,207 @@
+/* 헤더(56px) 아래만 어둡게, 후기 목록 창(z-index 45)보다 위 */
+.overlay {
+  position: fixed;
+  top: 56px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.dialog {
+  width: min(100%, 560px);
+  margin: auto;
+  padding: 24px 22px 22px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px -6px 0 0;
+  border: 0;
+  background: none;
+  color: #333;
+  cursor: pointer;
+}
+
+/* 강의 정보 */
+.course {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: #ececec;
+  color: #333;
+}
+
+.courseName {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.courseMeta {
+  margin: 0;
+  font-size: 12px;
+  color: #444;
+}
+
+/* 입력칸 */
+.editor {
+  border: 1px solid #ccc;
+}
+
+.editor:focus-within {
+  border-color: #777;
+}
+
+.editorHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 12px 14px 0;
+  font-size: 12px;
+}
+
+.writer {
+  font-weight: 700;
+  color: #222;
+}
+
+.dates {
+  display: flex;
+  gap: 14px;
+  color: #888;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  padding: 10px 14px;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #222;
+}
+
+.counter {
+  margin: 0;
+  padding: 0 14px 10px;
+  font-size: 12px;
+  color: #888;
+  text-align: right;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.cancelButton,
+.saveButton {
+  height: 44px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cancelButton {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+}
+
+.cancelButton:hover {
+  background: #f5f5f5;
+}
+
+.saveButton {
+  border: 0;
+  background: #333;
+  color: #fff;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: #111;
+}
+
+.saveButton:disabled {
+  background: #bbb;
+  cursor: not-allowed;
+}
+
+.close:focus-visible,
+.cancelButton:focus-visible,
+.saveButton:focus-visible {
+  outline: 2px solid #3b7ddd;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .overlay {
+    padding: 16px;
+  }
+
+  .textarea {
+    min-height: 160px;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+}

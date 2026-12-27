@@ -1,0 +1,27 @@
+.stars {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.empty,
+.filled {
+  display: inline-flex;
+}
+
+.empty {
+  color: #d9d9d9;
+}
+
+.filled {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: #333;
+  white-space: nowrap;
+}
+
+.filled svg {
+  flex-shrink: 0;
+}

@@ -1,0 +1,110 @@
+/* 헤더는 가리지 않도록 그보다 아래에 깔림 */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dialog {
+  width: min(100%, 508px);
+  padding: 28px 22px 30px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.lead {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #222;
+}
+
+.title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #111;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -6px 0 0;
+  border: 0;
+  background: none;
+  color: #333;
+  cursor: pointer;
+}
+
+.body {
+  margin: 40px 0 36px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.backButton,
+.loginButton {
+  height: 44px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.backButton {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+}
+
+.backButton:hover {
+  background: #f5f5f5;
+}
+
+.loginButton {
+  border: 0;
+  background: #333;
+  color: #fff;
+}
+
+.loginButton:hover {
+  background: #111;
+}
+
+.close:focus-visible,
+.backButton:focus-visible,
+.loginButton:focus-visible {
+  outline: 2px solid #3b7ddd;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .actions {
+    gap: 12px;
+  }
+
+  .body {
+    margin: 28px 0;
+    font-size: 14px;
+  }
+}
