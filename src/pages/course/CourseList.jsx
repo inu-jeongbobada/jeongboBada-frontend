@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 
 import Header from "../../components/Header";
 import { NoResultIcon } from "../../components/common/Icons";
+import HeaderWave from "../../components/course-detail/HeaderWave";
 import CourseCard from "../../components/course-list/CourseCard";
 import Dropdown from "../../components/course-list/Dropdown";
 import FilterStepper from "../../components/course-list/FilterStepper";
@@ -88,6 +89,7 @@ export default function CourseList() {
   return (
     <div className={styles.page}>
       <Header />
+      <HeaderWave />
 
       <main className={styles.main}>
         <div className={styles.container}>

@@ -9,7 +9,7 @@
 }
 
 .main {
-  padding: 72px 0 120px;
+  padding: 56px 0 120px;
 }
 
 .container {
@@ -204,7 +204,7 @@
   }
 
   .main {
-    padding: 44px 0 80px;
+    padding: 48px 0 80px;
   }
 
   .container {
@@ -263,10 +263,6 @@
 }
 
 @media (max-width: 520px) {
-  .main {
-    padding-top: 32px;
-  }
-
   .container {
     width: min(100% - 32px, 1294px);
   }
