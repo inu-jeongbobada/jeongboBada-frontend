@@ -25,9 +25,12 @@ const GROUP_MAP = { NONE: "없음", SOMETIMES: "가끔", ALWAYS: "매번" };
 const EXAM_MAP = { ZERO: "없음", ONE: "1회", TWO: "2회", THREE_OR_MORE: "3회 이상" };
 const FREQUENCY_MAP = { NONE: "없음", LOW: "적음", NORMAL: "보통", HIGH: "많음" };
 
-// 강의 후기 목록
-export async function fetchReviews(courseId, signal) {
-  const res = await apiClient.get(`/api/courses/${courseId}/reviews`, { signal });
+// 교수별 후기 목록
+export async function fetchReviews(courseId, professorId, signal) {
+  const res = await apiClient.get(`/api/courses/${courseId}/reviews`, {
+    params: { professorId },
+    signal,
+  });
   return res.data.data.map((d) => ({
     id: d.reviewId,
     rating: RATING_MAP[d.rating] ?? 0,

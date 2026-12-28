@@ -119,8 +119,8 @@ function CourseNotFound() {
 function CourseContent({ course, onSheetChange }) {
   const [activeTab, setActiveTab] = useState("info");
     const { data: reviews, status: reviewsStatus } = useFetch(
-    (signal) => fetchReviews(course.id, signal),
-    [course.id],
+    (signal) => fetchReviews(course.id, course.professorId, signal),
+    [course.id, course.professorId],
   );
   const { data: summary, status: summaryStatus } = useFetch(
     (signal) => fetchReviewSummary(course.id, course.professorId, signal),
