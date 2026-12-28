@@ -5,6 +5,7 @@ import AdminLayout from "../../components/admin/AdminLayout";
 import AdminVerifications from "./AdminVerifications";
 import AdminVerificationDetail from "./AdminVerificationDetail";
 import AdminMembers from "./AdminMembers";
+import AdminCourses from "./AdminCourses";
 import AdminReviews from "./AdminReviews";
 import AdminMaterials from "./AdminMaterials";
 
@@ -21,6 +22,7 @@ function AdminRoutes() {
             element={<AdminVerificationDetail />}
           />
           <Route path="members" element={<AdminMembers />} />
+          <Route path="courses" element={<AdminCourses />} />
           <Route path="reviews" element={<AdminReviews />} />
           <Route path="materials" element={<AdminMaterials />} />
           <Route path="*" element={<Navigate to="verifications" replace />} />

@@ -10,7 +10,7 @@ const MENUS = [
   { label: "대시보드" },
   { label: "가입 승인", path: "/admin/verifications", badge: "pending" },
   { label: "회원 관리", path: "/admin/members" },
-  { label: "강의·교수 관리" },
+  { label: "강의·교수 관리", path: "/admin/courses" },
   { label: "후기 관리", path: "/admin/reviews" },
   { label: "신고 관리" },
   { label: "학습자료 관리", path: "/admin/materials" },

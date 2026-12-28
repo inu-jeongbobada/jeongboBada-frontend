@@ -330,7 +330,7 @@
 /* 목록 + 상세 패널 2단 */
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr);
+  grid-template-columns: minmax(0, 1fr) 380px;
   align-items: start;
   gap: 20px;
 }
