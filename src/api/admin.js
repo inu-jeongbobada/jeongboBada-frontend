@@ -151,6 +151,11 @@ export const getAdminUsers = (params) => getPage("/api/admin/users", params);
 export const unlockAdminUser = (userId) =>
   request({ method: "post", url: `/api/admin/users/${userId}/unlock` });
 
+// 강의 목록 (강의명순, 숨긴 강의 포함). filters: { keyword }
+// 강의마다 offerings에 모든 학기·분반이 최근 학기부터 들어 있다.
+export const getAdminCoursePage = (params) =>
+  getPage("/api/admin/courses", params);
+
 // 숨긴 강의를 포함한 전체 강의. 한 번에 50개까지만 와서 다음 페이지가 없을 때까지 반복한다.
 export const getAdminCourses = async () => {
   const courses = [];
@@ -158,10 +163,32 @@ export const getAdminCourses = async () => {
   let hasNext = true;
 
   while (hasNext) {
-    const data = await getPage("/api/admin/courses", { page, size: 50 });
+    const data = await getAdminCoursePage({ page, size: 50 });
     courses.push(...(data?.items ?? []));
     hasNext = data?.hasNext ?? false;
     page += 1;
   }
   return courses;
 };
+
+// data: { courseCode, courseName, courseDetail, offering }
+export const createAdminCourse = (data) =>
+  request({ method: "post", url: "/api/admin/courses", data });
+
+// 보낸 값만 바뀐다. { courseName, courseDetail, hidden }
+export const updateAdminCourse = (courseId, data) =>
+  request({ method: "patch", url: `/api/admin/courses/${courseId}`, data });
+
+export const createAdminOffering = (courseId, data) =>
+  request({
+    method: "post",
+    url: `/api/admin/courses/${courseId}/offerings`,
+    data,
+  });
+
+export const updateAdminOffering = (offeringId, data) =>
+  request({
+    method: "patch",
+    url: `/api/admin/course-offerings/${offeringId}`,
+    data,
+  });
