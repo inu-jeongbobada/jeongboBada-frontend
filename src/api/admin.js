@@ -111,3 +111,41 @@ export const rejectVerification = (userId, reason) =>
     url: `/api/admin/verifications/${userId}/reject`,
     data: { reason },
   });
+
+// 후기 목록 (최신순). page는 0부터. 후기는 익명이라 작성자 정보는 오지 않는다.
+// filters: { keyword, courseId, academicYear, semester, rating } — 빈 값은 보내지 않는다.
+// 응답 { items, page, size, totalElements, totalPages, hasNext }
+export const getAdminReviews = ({ page, size, ...filters }) =>
+  request({
+    method: "get",
+    url: "/api/admin/reviews",
+    params: {
+      page,
+      size,
+      ...Object.fromEntries(
+        Object.entries(filters).filter(([, value]) => value),
+      ),
+    },
+  });
+
+export const deleteAdminReview = (reviewId) =>
+  request({ method: "delete", url: `/api/admin/reviews/${reviewId}` });
+
+// 숨긴 강의를 포함한 전체 강의. 한 번에 50개까지만 와서 다음 페이지가 없을 때까지 반복한다.
+export const getAdminCourses = async () => {
+  const courses = [];
+  let page = 0;
+  let hasNext = true;
+
+  while (hasNext) {
+    const data = await request({
+      method: "get",
+      url: "/api/admin/courses",
+      params: { page, size: 50 },
+    });
+    courses.push(...(data?.items ?? []));
+    hasNext = data?.hasNext ?? false;
+    page += 1;
+  }
+  return courses;
+};

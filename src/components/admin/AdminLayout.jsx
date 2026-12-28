@@ -12,7 +12,7 @@ const MENUS = [
   // 회원 관리 화면(AdminMembers)은 가짜 데이터라 API 연결 전까지 막아 둔다.
   { label: "회원 관리" },
   { label: "강의·교수 관리" },
-  { label: "후기 관리" },
+  { label: "후기 관리", path: "/admin/reviews" },
   { label: "신고 관리" },
   { label: "학습자료 관리" },
   { label: "운영 설정" },
