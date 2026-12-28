@@ -190,6 +190,14 @@
   padding-bottom: 8px;
 }
 
+.table td.wrapCell {
+  min-width: 140px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .content {
   display: block;
   width: 100%;

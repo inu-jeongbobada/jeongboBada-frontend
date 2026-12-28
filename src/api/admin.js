@@ -112,13 +112,12 @@ export const rejectVerification = (userId, reason) =>
     data: { reason },
   });
 
-// 후기 목록 (최신순). page는 0부터. 후기는 익명이라 작성자 정보는 오지 않는다.
-// filters: { keyword, courseId, academicYear, semester, rating } — 빈 값은 보내지 않는다.
+// 관리자 목록 공통 조회. page는 0부터, 빈 검색 조건은 보내지 않는다.
 // 응답 { items, page, size, totalElements, totalPages, hasNext }
-export const getAdminReviews = ({ page, size, ...filters }) =>
+const getPage = (url, { page, size, ...filters }) =>
   request({
     method: "get",
-    url: "/api/admin/reviews",
+    url,
     params: {
       page,
       size,
@@ -128,8 +127,21 @@ export const getAdminReviews = ({ page, size, ...filters }) =>
     },
   });
 
+// 후기 목록 (최신순). 후기는 익명이라 작성자 정보는 오지 않는다.
+// filters: { keyword, courseId, academicYear, semester, rating }
+export const getAdminReviews = (params) =>
+  getPage("/api/admin/reviews", params);
+
 export const deleteAdminReview = (reviewId) =>
   request({ method: "delete", url: `/api/admin/reviews/${reviewId}` });
+
+// 학습자료 목록 (최신순). filters: { keyword, courseId, materialType }
+export const getAdminMaterials = (params) =>
+  getPage("/api/admin/materials", params);
+
+// 첨부 파일도 함께 지워진다.
+export const deleteAdminMaterial = (materialId) =>
+  request({ method: "delete", url: `/api/admin/materials/${materialId}` });
 
 // 숨긴 강의를 포함한 전체 강의. 한 번에 50개까지만 와서 다음 페이지가 없을 때까지 반복한다.
 export const getAdminCourses = async () => {
@@ -138,11 +150,7 @@ export const getAdminCourses = async () => {
   let hasNext = true;
 
   while (hasNext) {
-    const data = await request({
-      method: "get",
-      url: "/api/admin/courses",
-      params: { page, size: 50 },
-    });
+    const data = await getPage("/api/admin/courses", { page, size: 50 });
     courses.push(...(data?.items ?? []));
     hasNext = data?.hasNext ?? false;
     page += 1;
