@@ -52,7 +52,6 @@ export default function Signup() {
   const [fileError, setFileError] = useState("");
 
   const [showGuide, setShowGuide] = useState(false);
-  const [showLeave, setShowLeave] = useState(false);
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -352,12 +351,6 @@ export default function Signup() {
   const leave = () => {
     navigate("/login");
   };
-
-  useEffect(() => {
-    if (blocker.state === "blocked") {
-      setShowLeave(true);
-    }
-  }, [blocker.state]);
 
   if (complete) {
     return (
@@ -739,7 +732,7 @@ export default function Signup() {
 
       {showGuide && <VerificationGuideModal onClose={closeGuide} />}
 
-      {showLeave && (
+      {blocker.state === "blocked" && (
         <div className={styles.overlay}>
           <div
             className={`${styles.modal} ${styles.leaveModal}`}
@@ -750,13 +743,7 @@ export default function Signup() {
             <button
               type="button"
               className={styles.modalClose}
-              onClick={() => {
-                setShowLeave(false);
-
-                if (blocker.state === "blocked") {
-                  blocker.reset();
-                }
-              }}
+              onClick={() => blocker.reset()}
               aria-label="닫기"
             >
               <X size={19} />
@@ -768,26 +755,14 @@ export default function Signup() {
             <div className={styles.modalActions}>
               <button
                 type="button"
-                onClick={() => {
-                  setShowLeave(false);
-
-                  if (blocker.state === "blocked") {
-                    blocker.proceed();
-                  }
-                }}
+                onClick={() => blocker.proceed()}
               >
                 나가기
               </button>
 
               <button
                 type="button"
-                onClick={() => {
-                  setShowLeave(false);
-
-                  if (blocker.state === "blocked") {
-                    blocker.reset();
-                  }
-                }}
+                onClick={() => blocker.reset()}
               >
                 계속 작성하기
               </button>

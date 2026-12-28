@@ -1,0 +1,44 @@
+name: CI
+
+# develop·main으로 가는 PR과 머지 결과를 검증한다.
+# 목적은 린트 오류가 있거나 빌드되지 않는 코드가 머지되는 것을 막는 것이다.
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+# 같은 브랜치에 새 커밋이 올라오면 이전 실행은 취소한다.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 린트 및 빌드
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v7
+
+      - name: Node.js 설정 (의존성 캐시 포함)
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 린트
+        run: npm run lint
+
+      # 린트가 실패해도 빌드 결과를 함께 볼 수 있게 한다.
+      - name: 빌드
+        if: ${{ !cancelled() }}
+        run: npm run build
