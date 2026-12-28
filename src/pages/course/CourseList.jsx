@@ -72,7 +72,12 @@ export default function CourseList() {
   };
 
    // 서버에서 강의 전체를 가져옴
-  const { data: allCourses, status } = useFetch(fetchCourses, []);
+  // 평점순만 서버가 정렬하고, 나머지 정렬은 받은 목록을 화면에서 정렬
+  const apiSort = sort === "rating" ? "rating" : "name";
+  const { data: allCourses, status } = useFetch(
+    (signal) => fetchCourses(signal, apiSort),
+    [apiSort],
+  );
 
   // 교수 필터 선택지
   const professors = useMemo(

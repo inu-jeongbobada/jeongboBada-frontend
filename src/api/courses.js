@@ -19,14 +19,15 @@ const toCourse = (d) => ({
 });
 
 // 한 번에 50개까지만 와서 다음 페이지가 없을 때까지 반복
-export async function fetchCourses(signal) {
+// sort: "name"(과목명순) | "rating"(평점순)
+export async function fetchCourses(signal, sort = "name") {
   const courses = [];
   let page = 0;
   let hasNext = true;
 
   while (hasNext) {
     const res = await apiClient.get("/api/courses", {
-      params: { page, size: 50 },
+      params: { page, size: 50, sort },
       signal,
     });
     const data = res.data.data;
