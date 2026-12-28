@@ -8,7 +8,8 @@ const byProfessor = (a, b) => a.professor.localeCompare(b.professor, "ko");
 export const SORTS = {
   name: { label: "이름순", compare: (a, b) => byProfessor(a, b) || byCourseName(a, b) },
   course: { label: "과목명순", compare: byCourseName },
-  rating: { label: "평점순", compare: (a, b) => b.rating - a.rating || byCourseName(a, b) },
+  // TODO: 목록 API에 평점이 추가되면 평점순 추가
+  // rating: { label: "평점순", compare: (a, b) => b.rating - a.rating || byCourseName(a, b) },
 };
 export const DEFAULT_SORT = "name";
 export const SORT_OPTIONS = Object.entries(SORTS).map(([value, { label }]) => ({ value, label }));
