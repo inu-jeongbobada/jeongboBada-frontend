@@ -3,44 +3,14 @@ import { useNavigate } from "react-router-dom";
 import { Paperclip, Grid2X2, Globe2, Folder } from "lucide-react";
 
 import Header from "../../components/Header";
+import { fetchCourses, fetchPopularCourses } from "../../api/courses";
+import useFetch from "../../hooks/useFetch";
 import styles from "./Course.module.css";
 
 // import bannerImg from "../../assets/이미지파일명.png";
 
-const popularCourses = [
-  {
-    id: 1,
-    name: "컴퓨터구조",
-    professor: "조교수",
-    credits: 3,
-    type: "전공필수",
-    Icon: Paperclip,
-  },
-  {
-    id: 2,
-    name: "알고리즘",
-    professor: "안교수",
-    credits: 3,
-    type: "전공필수",
-    Icon: Grid2X2,
-  },
-  {
-    id: 3,
-    name: "객체지향프로그래밍",
-    professor: "김교수",
-    credits: 3,
-    type: "전공필수",
-    Icon: Globe2,
-  },
-  {
-    id: 4,
-    name: "자료구조",
-    professor: "이교수",
-    credits: 3,
-    type: "전공필수",
-    Icon: Folder,
-  },
-];
+// 인기 강의 카드에 순서대로 넣는 아이콘
+const ICONS = [Paperclip, Grid2X2, Globe2, Folder];
 
 const initialFilters = {
   grade: "",
@@ -53,7 +23,6 @@ export default function Course() {
   const navigate = useNavigate();
 
   const [keyword, setKeyword] = useState("");
-  const [searchKeyword, setSearchKeyword] = useState("");
   const [filters, setFilters] = useState(initialFilters);
   const [activeService, setActiveService] = useState("course");
 
@@ -77,7 +46,6 @@ export default function Course() {
   const handleSearch = (event) => {
     event.preventDefault();
     const query = keyword.trim();
-    setSearchKeyword(query);
     // 빈 검색은 필터 없이 전체 목록으로 이동
     if (query) goToCourseList(query);
     else navigate("/course/list");
@@ -89,25 +57,19 @@ export default function Course() {
     goToCourseList(keyword.trim());
   };
 
-  // API 연동 전 임시 검색 데이터
-  const filteredCourses = popularCourses.filter((course) => {
-    const query = searchKeyword.toLowerCase();
+  const { data: allCourses, status: coursesStatus } = useFetch(fetchCourses, []);
+  const { data: popularCourses, status: popularStatus } = useFetch(fetchPopularCourses, []);
 
-    const matchesKeyword =
-      !query ||
-      course.name.toLowerCase().includes(query) ||
-      course.professor.toLowerCase().includes(query);
+  // 교수 필터 선택지
+  const professors = [...new Set((allCourses ?? []).map((course) => course.professor))].sort(
+    (a, b) => a.localeCompare(b, "ko"),
+  );
 
-    const matchesType = !filters.type || course.type === filters.type;
-
-    const matchesCredits =
-      !filters.credits || course.credits === Number(filters.credits);
-
-    const matchesProfessor =
-      !filters.professor || course.professor === filters.professor;
-
-    return matchesKeyword && matchesType && matchesCredits && matchesProfessor;
-  });
+  // 인기 강의 응답에는 교수 이름이 없어서 전체 강의에서 찾음
+  const getProfessorName = (course) =>
+    allCourses?.find(
+      (item) => item.id === course.id && item.professorId === course.professorId,
+    )?.professor;
 
   return (
     <div className={styles.page}>
@@ -177,8 +139,9 @@ export default function Course() {
                   }
                 >
                   <option value="">전공 종류 · 전체</option>
-                  <option value="전공필수">전공필수</option>
-                  <option value="전공선택">전공선택</option>
+                  <option value="전공기초">전공기초</option>
+                  <option value="전공핵심">전공핵심</option>
+                  <option value="전공심화">전공심화</option>
                 </select>
               </div>
 
@@ -205,9 +168,14 @@ export default function Course() {
                     handleFilterChange("professor", event.target.value)
                   }
                 >
-                  <option value="">교수 · 전체</option>
-                  <option value="김교수">김교수</option>
-                  <option value="이교수">이교수</option>
+                  <option value="">
+                    {coursesStatus === "error" ? "교수 목록을 불러오지 못했어요" : "교수 · 전체"}
+                  </option>
+                  {professors.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -247,12 +215,8 @@ export default function Course() {
           <div className={styles.container}>
             <div className={styles.popularHeading}>
               <div className={styles.sectionHeading}>
-                <h2>{searchKeyword ? "강의 검색 결과" : "인기 강의"}</h2>
-                <p>
-                  {searchKeyword
-                    ? `"${searchKeyword}" 검색 결과입니다`
-                    : "정보바다 사용자들이 추천하는 인기 정보를 찾아보세요"}
-                </p>
+                <h2>인기 강의</h2>
+                <p>정보바다 사용자들이 추천하는 인기 정보를 찾아보세요</p>
               </div>
 
               <button
@@ -264,34 +228,38 @@ export default function Course() {
               </button>
             </div>
 
-            {filteredCourses.length > 0 ? (
+            {popularStatus !== "done" ? (
+              <p className={styles.emptyMessage} role="status">
+                {popularStatus === "loading"
+                  ? "인기 강의를 불러오는 중이에요..."
+                  : "인기 강의를 불러오지 못했어요"}
+              </p>
+            ) : popularCourses.length > 0 ? (
               <div className={styles.popularGrid}>
-                {filteredCourses.map((course) => {
-                  const Icon = course.Icon;
+                {popularCourses.map((course, index) => {
+                  const Icon = ICONS[index % ICONS.length];
 
                   return (
-                    <article className={styles.popularCard} key={course.id}>
+                    <article
+                      className={styles.popularCard}
+                      key={`${course.id}-${course.professorId}`}
+                    >
                       <div>
                         <h3>{course.name}</h3>
                         <p>
-                          {course.professor} / {course.credits}학점 /{" "}
-                          {course.type}
+                          {[getProfessorName(course), `${course.credits}학점`, course.type]
+                          .filter(Boolean)
+                          .join(" / ")}
                         </p>
                       </div>
 
-                      <Icon
-                        className={styles.courseIcon}
-                        size={26}
-                        strokeWidth={1.8}
-                      />
+                      <Icon className={styles.courseIcon} size={26} strokeWidth={1.8} />
                     </article>
                   );
                 })}
               </div>
             ) : (
-              <p className={styles.emptyMessage}>
-                조건에 맞는 강의가 없습니다.
-              </p>
+              <p className={styles.emptyMessage}>아직 인기 강의가 없어요.</p>
             )}
           </div>
         </section>

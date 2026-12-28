@@ -21,9 +21,7 @@ export default function ReviewsSheet({
   anonymousNumbers,
   onClose,
   onWrite,
-  onEdit,
-  onDelete,
-  onToggleLike,
+  rating,
 }) {
   const [sort, setSort] = useState("latest");
   const sortedReviews = useMemo(
@@ -85,10 +83,12 @@ export default function ReviewsSheet({
               </p>
             </div>
             <div className={styles.courseSide}>
-              <div className={styles.courseRating}>
-                <StarRating rating={course.rating} size={24} />
-                <span>{course.rating.toFixed(1)} / 5.0</span>
-              </div>
+              {rating != null && (
+                <div className={styles.courseRating}>
+                  <StarRating rating={rating} size={24} />
+                  <span>{rating.toFixed(1)} / 5.0</span>
+                </div>
+              )}
               <button type="button" className={styles.writeButton} onClick={onWrite}>
                 후기 작성하기
                 <Pencil size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -118,12 +118,8 @@ export default function ReviewsSheet({
                   <li key={review.id}>
                     <ReviewCard
                       compact
-                      course={course}
                       review={review}
                       anonymousNumber={anonymousNumbers.get(review.id)}
-                      onEdit={(content) => onEdit(review.id, content)}
-                      onToggleLike={() => onToggleLike(review.id)}
-                      onDelete={() => onDelete(review.id)}
                     />
                   </li>
                 ))}

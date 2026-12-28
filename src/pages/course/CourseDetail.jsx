@@ -1,22 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Pencil } from "lucide-react";
 
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import HeaderWave from "../../components/course-detail/HeaderWave";
 import LoginRequiredModal from "../../components/course-detail/LoginRequiredModal";
-import DeleteReviewModal from "../../components/course-detail/DeleteReviewModal";
 import ReviewCard from "../../components/course-detail/ReviewCard";
 import ReviewsSheet from "../../components/course-detail/ReviewsSheet";
 import StarRating from "../../components/course-detail/StarRating";
 import Dropdown from "../../components/course-list/Dropdown";
 import cx from "../../components/course-list/cx";
-import { mockCourses } from "./mock/courses";
+import { fetchCourse } from "../../api/courses";
+import { fetchReviews, fetchReviewSummary } from "../../api/reviews";
+import useFetch from "../../hooks/useFetch";
 import {
   REVIEW_SORT_OPTIONS,
   getAnonymousNumbers,
-  getCourseReviews,
   sortReviews,
 } from "./reviewUtils";
 import styles from "./CourseDetail.module.css";
@@ -33,28 +33,25 @@ const SUMMARY_ITEMS = [
   { key: "attendance", label: "출결" },
   { key: "grading", label: "학점" },
   { key: "teamProject", label: "조모임" },
-  { key: "exams", label: "시험 횟수", format: (count) => `${count} 회` },
+  { key: "exams", label: "시험 횟수" },
   { key: "assignments", label: "과제 횟수" },
   { key: "quiz", label: "퀴즈" },
 ];
 
-const MIN_REVIEWS_FOR_SUMMARY = 3; // 후기가 이보다 적으면 요약 대신 안내 문구를 보여 줌
 const PREVIEW_REVIEW_COUNT = 3; // 상세 페이지에서 미리 보여 줄 후기 수 (전체는 후기 더 보기)
 
 // 로그인 안내 창 사용 여부 
 const REQUIRE_LOGIN = true;
 
-// 오늘 날짜 "YYYY-MM-DD" (사용자 기기 시간 기준)
-function todayString() {
-  const now = new Date();
-  const pad = (number) => String(number).padStart(2, "0");
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-}
-
 // 강의 상세 조회 페이지 (/course/:id)
 export default function CourseDetail() {
   const { id } = useParams();
-  const course = mockCourses.find((item) => item.id === Number(id));
+  const [searchParams] = useSearchParams();
+  const professorId = searchParams.get("professorId");
+  const { data: course, status } = useFetch(
+    (signal) => fetchCourse(id, professorId, signal),
+    [id, professorId],
+  );
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -71,7 +68,7 @@ export default function CourseDetail() {
 
   // 로그인 후 돌아올 주소를 함께 넘김
   const goToLogin = () =>
-    navigate("/login", { state: { from: location.pathname } });
+    navigate("/login", { state: { from: location.pathname + location.search } });
 
   return (
     <div className={styles.page}>
@@ -82,9 +79,15 @@ export default function CourseDetail() {
         <main className={styles.main}>
           <div className={styles.container}>
             <h1 className={styles.title}>강의 상세 조회</h1>
-            {course ? (
+            {status !== "done" ? (
+              <div className={styles.emptyBox} role="status">
+                <p className={styles.emptyTitle}>
+                  {status === "loading" ? "강의를 불러오는 중이에요..." : "강의를 불러오지 못했어요"}
+                </p>
+              </div>
+            ) : course ? (
               <CourseContent
-                key={course.id}
+                key={`${course.id}-${course.professorId}`}
                 course={course}
                 onSheetChange={setIsSheetOpen}
               />
@@ -115,6 +118,14 @@ function CourseNotFound() {
 
 function CourseContent({ course, onSheetChange }) {
   const [activeTab, setActiveTab] = useState("info");
+    const { data: reviews, status: reviewsStatus } = useFetch(
+    (signal) => fetchReviews(course.id, course.professorId, signal),
+    [course.id, course.professorId],
+  );
+  const { data: summary, status: summaryStatus } = useFetch(
+    (signal) => fetchReviewSummary(course.id, course.professorId, signal),
+    [course.id, course.professorId],
+  );
 
   return (
     <>
@@ -127,10 +138,12 @@ function CourseContent({ course, onSheetChange }) {
             {course.credits}학점
           </p>
         </div>
-        <div className={styles.courseRating}>
-          <StarRating rating={course.rating} size={40} />
-          <span>{course.rating.toFixed(1)} / 5.0</span>
-        </div>
+        {summary && (
+          <div className={styles.courseRating}>
+            <StarRating rating={summary.rating} size={40} />
+            <span>{summary.rating.toFixed(1)} / 5.0</span>
+          </div>
+        )}
       </section>
 
       {/* 탭 */}
@@ -161,7 +174,14 @@ function CourseContent({ course, onSheetChange }) {
         aria-labelledby={`tab-${activeTab}`}
       >
         {activeTab === "info" ? (
-          <InfoTab course={course} onSheetChange={onSheetChange} />
+          <InfoTab
+            course={course}
+            reviews={reviews}
+            reviewsStatus={reviewsStatus}
+            summary={summary}
+            summaryStatus={summaryStatus}
+            onSheetChange={onSheetChange}
+          />
         ) : (
           <MaterialsTab />
         )}
@@ -170,25 +190,12 @@ function CourseContent({ course, onSheetChange }) {
   );
 }
 
-function InfoTab({ course, onSheetChange }) {
-  const [sort, setSort] = useState("likes");
+function InfoTab({ course, reviews, reviewsStatus, summary, summaryStatus, onSheetChange }) {
+  const [sort, setSort] = useState("latest");
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const moreButtonRef = useRef(null);
-  const [deletedIds, setDeletedIds] = useState([]); // API 연동 전: 삭제한 후기를 화면에서만 숨김
-  const [edits, setEdits] = useState({}); // API 연동 전: 수정한 후기 내용 { 후기 id: { content, updatedAt } }
-  const [likedIds, setLikedIds] = useState([]); // API 연동 전: 내가 공감한 후기 id
 
-  const courseReviews = useMemo(
-    () =>
-      getCourseReviews(course.id)
-        .filter((review) => !deletedIds.includes(review.id))
-        .map((review) => {
-          // 내가 공감하면 공감 수 +1 → 공감순 정렬에도 바로 반영
-          const isLiked = likedIds.includes(review.id);
-          return { ...review, ...edits[review.id], isLiked, likes: review.likes + (isLiked ? 1 : 0) };
-        }),
-    [course.id, deletedIds, edits, likedIds],
-  );
+  const courseReviews = useMemo(() => reviews ?? [], [reviews]);
   const anonymousNumbers = useMemo(
     () => getAnonymousNumbers(courseReviews),
     [courseReviews],
@@ -197,29 +204,6 @@ function InfoTab({ course, onSheetChange }) {
     () => sortReviews(courseReviews, sort).slice(0, PREVIEW_REVIEW_COUNT),
     [courseReviews, sort],
   );
-
-  // 삭제 창: { review, step: "confirm" | "done" }
-  const [deleteTarget, setDeleteTarget] = useState(null);
-  const deleteOpenerRef = useRef(null);
-
-  const handleDelete = (reviewId) => {
-    deleteOpenerRef.current = document.activeElement; // 취소하면 누른 삭제 버튼으로 포커스 복귀
-    setDeleteTarget({ review: courseReviews.find((review) => review.id === reviewId), step: "confirm" });
-  };
-
-  // API 연동 전: 삭제한 후기는 화면에서만 숨김
-  const confirmDelete = () => {
-    setDeletedIds((ids) => [...ids, deleteTarget.review.id]);
-    setDeleteTarget((target) => ({ ...target, step: "done" }));
-  };
-
-  const closeDelete = () => {
-    const wasDeleted = deleteTarget.step === "done";
-    setDeleteTarget(null);
-    // 삭제했으면 카드가 사라졌으니 후기 더 보기 버튼으로, 취소했으면 삭제 버튼으로
-    const target = wasDeleted ? moreButtonRef.current : deleteOpenerRef.current;
-    if (!isSheetOpen || !wasDeleted) setTimeout(() => target?.focus());
-  };
 
   const openSheet = () => {
     setIsSheetOpen(true);
@@ -244,30 +228,24 @@ function InfoTab({ course, onSheetChange }) {
   // TODO: 후기 작성 페이지를 만들면 여기서 이동 (navigate)
   const goToWrite = () => {};
 
-  const toggleLike = (reviewId) => {
-    setLikedIds((ids) => (ids.includes(reviewId) ? ids.filter((id) => id !== reviewId) : [...ids, reviewId]));
-  };
-
-  const handleEdit = (reviewId, content) => {
-    setEdits((prev) => ({ ...prev, [reviewId]: { content, updatedAt: todayString() } }));
-  };
-
   return (
     <>
-      <section className={styles.section}>
-        <h3 className={styles.sectionTitle}>강의 소개</h3>
-        <p className={styles.description}>{course.description}</p>
-      </section>
+      {course.description && (
+        <section className={styles.section}>
+          <h3 className={styles.sectionTitle}>강의 소개</h3>
+          <p className={styles.description}>{course.description}</p>
+        </section>
+      )}
 
       <section className={styles.section}>
         <h3 className={styles.sectionTitle}>강의 리뷰 요약</h3>
-        <ReviewSummary reviews={courseReviews} />
+        <ReviewSummary summary={summary} status={summaryStatus} />
       </section>
 
       <section className={styles.section}>
         <div className={styles.reviewHeader}>
           <h3 className={styles.sectionTitle}>
-            강의 후기 {courseReviews.length}개
+            강의 후기 {reviewsStatus === "done" ? courseReviews.length : "-"}개
           </h3>
           <Dropdown
             label="후기 정렬"
@@ -279,18 +257,17 @@ function InfoTab({ course, onSheetChange }) {
           />
         </div>
 
-        {previewReviews.length > 0 ? (
+        {reviewsStatus !== "done" ? (
+          <div className={styles.emptyBox} role="status">
+            <p className={styles.emptyTitle}>
+              {reviewsStatus === "loading" ? "후기를 불러오는 중이에요..." : "후기를 불러오지 못했어요"}
+            </p>
+          </div>
+        ) : previewReviews.length > 0 ? (
           <ul className={styles.reviewList}>
             {previewReviews.map((review) => (
               <li key={review.id}>
-                <ReviewCard
-                  course={course}
-                  review={review}
-                  anonymousNumber={anonymousNumbers.get(review.id)}
-                  onEdit={(content) => handleEdit(review.id, content)}
-                  onToggleLike={() => toggleLike(review.id)}
-                  onDelete={() => handleDelete(review.id)}
-                />
+                <ReviewCard review={review} anonymousNumber={anonymousNumbers.get(review.id)} />
               </li>
             ))}
           </ul>
@@ -329,39 +306,30 @@ function InfoTab({ course, onSheetChange }) {
       {isSheetOpen && (
         <ReviewsSheet
           course={course}
+          rating={summary?.rating}
           reviews={courseReviews}
           anonymousNumbers={anonymousNumbers}
           onClose={closeSheet}
           onWrite={goToWrite}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-          onToggleLike={toggleLike}
-        />
-      )}
-      {deleteTarget && (
-        <DeleteReviewModal
-          step={deleteTarget.step}
-          reviewLabel={`내가 작성한 글 / ${deleteTarget.review.semester} / 평점 ${deleteTarget.review.rating}점`}
-          onConfirm={confirmDelete}
-          onClose={closeDelete}
         />
       )}
     </>
   );
 }
 
-// 가장 많이 선택된 답 (동점이면 먼저 나온 답)
-function mostCommon(values) {
-  const counts = new Map();
-  values.forEach((value) => counts.set(value, (counts.get(value) ?? 0) + 1));
-  return [...counts].reduce((best, current) =>
-    current[1] > best[1] ? current : best,
-  )[0];
-}
+// 서버가 계산한 교수별 후기 요약 (후기가 3개보다 적으면 summary가 null)
+function ReviewSummary({ summary, status }) {
+  if (status !== "done") {
+    return (
+      <div className={styles.summaryEmpty} role="status">
+        <p className={styles.emptyTitle}>
+          {status === "loading" ? "요약을 불러오는 중이에요..." : "요약을 불러오지 못했어요"}
+        </p>
+      </div>
+    );
+  }
 
-// 후기들의 설문 답을 모아 항목별로 가장 많이 나온 답을 보여 줌
-function ReviewSummary({ reviews }) {
-  if (reviews.length < MIN_REVIEWS_FOR_SUMMARY) {
+  if (!summary) {
     return (
       <div className={styles.summaryEmpty}>
         <p className={styles.emptyTitle}>요약할 수 있는 후기가 부족합니다</p>
@@ -374,12 +342,10 @@ function ReviewSummary({ reviews }) {
 
   return (
     <dl className={styles.summary}>
-      {SUMMARY_ITEMS.map(({ key, label, format = (value) => value }) => (
+      {SUMMARY_ITEMS.map(({ key, label }) => (
         <div key={key} className={styles.summaryItem}>
           <dt>{label}</dt>
-          <dd>
-            {format(mostCommon(reviews.map((review) => review.survey[key])))}
-          </dd>
+          <dd>{summary[key] ?? "-"}</dd>
         </div>
       ))}
     </dl>

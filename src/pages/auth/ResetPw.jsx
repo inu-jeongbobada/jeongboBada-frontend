@@ -33,7 +33,7 @@ export default function ResetPw() {
 
   const [codeDeadline, setCodeDeadline] = useState(null); //인증번호 만료 시각
   const [resendDeadline, setResendDeadline] = useState(null); //인증번호 재발송 텀 (1분)
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
 
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

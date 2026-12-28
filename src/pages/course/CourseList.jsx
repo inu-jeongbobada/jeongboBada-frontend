@@ -10,16 +10,15 @@ import FilterStepper from "../../components/course-list/FilterStepper";
 import cx from "../../components/course-list/cx";
 import useIsStuck from "../../hooks/useIsStuck";
 import useWheel from "../../hooks/useWheel";
-import { mockCourses } from "./mock/courses";
+import { fetchCourses } from "../../api/courses";
+import useFetch from "../../hooks/useFetch";
 import { DEFAULT_SORT, SORTS, SORT_OPTIONS, searchCourses } from "./courseSearch";
 import styles from "./CourseList.module.css";
 
 const GRADES = [1, 2, 3, 4];
 const CREDITS = [1, 2, 3];
-const TYPES = ["전공필수", "전공선택"];
-const PROFESSORS = [...new Set(mockCourses.map((course) => course.professor))].sort((a, b) =>
-  a.localeCompare(b, "ko"),
-);
+const TYPES = ["전공기초", "전공핵심", "전공심화"];
+
 
 const HEADER_HEIGHT = 56;
 const CLEARED_FILTERS = { grade: null, credits: null, type: null, professor: null };
@@ -72,10 +71,27 @@ export default function CourseList() {
     setSearchParams(next, { replace: true });
   };
 
+   // 서버에서 강의 전체를 가져옴
+  // 평점순만 서버가 정렬하고, 나머지 정렬은 받은 목록을 화면에서 정렬
+  const apiSort = sort === "rating" ? "rating" : "name";
+  const { data: allCourses, status } = useFetch(
+    (signal) => fetchCourses(signal, apiSort),
+    [apiSort],
+  );
+
+  // 교수 필터 선택지
+  const professors = useMemo(
+    () =>
+      [...new Set((allCourses ?? []).map((course) => course.professor))].sort((a, b) =>
+        a.localeCompare(b, "ko"),
+      ),
+    [allCourses],
+  );
+
   // 검색·필터·정렬을 적용한 강의 목록
   const courses = useMemo(
-    () => searchCourses(mockCourses, { keyword, grade, credits, type, professor, sort }),
-    [keyword, grade, credits, type, professor, sort],
+    () => searchCourses(allCourses ?? [], { keyword, grade, credits, type, professor, sort }),
+    [allCourses, keyword, grade, credits, type, professor, sort],
   );
 
   const handleSubmit = (e) => {
@@ -143,7 +159,7 @@ export default function CourseList() {
             />
             <Dropdown
               label="교수"
-              options={PROFESSORS}
+              options={professors}
               value={professor}
               onChange={(value) => updateParams({ professor: value })}
               scrollable
@@ -154,7 +170,7 @@ export default function CourseList() {
           <section>
             <div className={styles.resultsHeader}>
               <p>
-                검색 결과 <strong>{courses.length}</strong>개
+                검색 결과 <strong>{status === "done" ? courses.length : "-"}</strong>개
               </p>
               <Dropdown
                 label="정렬"
@@ -167,10 +183,16 @@ export default function CourseList() {
             </div>
 
             {/* 강의 목록 / 검색 결과 없음 */}
-            {courses.length > 0 ? (
+            {status !== "done" ? (
+              <div className={styles.noResult} role="status">
+                <p className={styles.noResultTitle}>
+                  {status === "loading" ? "강의를 불러오는 중이에요..." : "강의를 불러오지 못했어요"}
+                </p>
+              </div>
+            ) : courses.length > 0 ? (
               <ul className={styles.list}>
                 {courses.map((course) => (
-                  <li key={course.id}>
+                  <li key={`${course.id}-${course.professorId}`}>
                     <CourseCard course={course} />
                   </li>
                 ))}
