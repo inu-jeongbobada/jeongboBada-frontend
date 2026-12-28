@@ -14,7 +14,7 @@ const MENUS = [
   { label: "강의·교수 관리" },
   { label: "후기 관리", path: "/admin/reviews" },
   { label: "신고 관리" },
-  { label: "학습자료 관리" },
+  { label: "학습자료 관리", path: "/admin/materials" },
   { label: "운영 설정" },
   { label: "관리자·감사 로그" },
 ];

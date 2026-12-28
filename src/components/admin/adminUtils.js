@@ -63,3 +63,17 @@ export const redirectOnAuthError = (error, navigate) => {
   }
   return false;
 };
+
+// 주소의 검색 조건 읽기. 잘못된 값은 ""(전체)로 본다.
+export const readOption = (params, name, labels) => {
+  const value = params.get(name) ?? "";
+  return Object.hasOwn(labels, value) ? value : "";
+};
+
+export const readId = (params, name) => {
+  const value = params.get(name) ?? "";
+  return /^\d+$/.test(value) ? value : "";
+};
+
+export const readKeyword = (params, maxLength) =>
+  (params.get("keyword") ?? "").trim().slice(0, maxLength);
