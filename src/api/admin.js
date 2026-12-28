@@ -111,3 +111,84 @@ export const rejectVerification = (userId, reason) =>
     url: `/api/admin/verifications/${userId}/reject`,
     data: { reason },
   });
+
+// 관리자 목록 공통 조회. page는 0부터, 빈 검색 조건은 보내지 않는다.
+// 응답 { items, page, size, totalElements, totalPages, hasNext }
+const getPage = (url, { page, size, ...filters }) =>
+  request({
+    method: "get",
+    url,
+    params: {
+      page,
+      size,
+      ...Object.fromEntries(
+        Object.entries(filters).filter(([, value]) => value),
+      ),
+    },
+  });
+
+// 후기 목록 (최신순). 후기는 익명이라 작성자 정보는 오지 않는다.
+// filters: { keyword, courseId, academicYear, semester, rating }
+export const getAdminReviews = (params) =>
+  getPage("/api/admin/reviews", params);
+
+export const deleteAdminReview = (reviewId) =>
+  request({ method: "delete", url: `/api/admin/reviews/${reviewId}` });
+
+// 학습자료 목록 (최신순). filters: { keyword, courseId, materialType }
+export const getAdminMaterials = (params) =>
+  getPage("/api/admin/materials", params);
+
+// 첨부 파일도 함께 지워진다.
+export const deleteAdminMaterial = (materialId) =>
+  request({ method: "delete", url: `/api/admin/materials/${materialId}` });
+
+// 회원 목록 (최근 가입순). 학번과 이메일은 가려진 값으로 온다.
+// filters: { keyword, status } — 닉네임은 부분 일치, 학번·이메일은 전체 일치
+export const getAdminUsers = (params) => getPage("/api/admin/users", params);
+
+// 로그인 잠금을 풀고 실패 횟수를 0으로 되돌린다.
+export const unlockAdminUser = (userId) =>
+  request({ method: "post", url: `/api/admin/users/${userId}/unlock` });
+
+// 강의 목록 (강의명순, 숨긴 강의 포함). filters: { keyword }
+// 강의마다 offerings에 모든 학기·분반이 최근 학기부터 들어 있다.
+export const getAdminCoursePage = (params) =>
+  getPage("/api/admin/courses", params);
+
+// 숨긴 강의를 포함한 전체 강의. 한 번에 50개까지만 와서 다음 페이지가 없을 때까지 반복한다.
+export const getAdminCourses = async () => {
+  const courses = [];
+  let page = 0;
+  let hasNext = true;
+
+  while (hasNext) {
+    const data = await getAdminCoursePage({ page, size: 50 });
+    courses.push(...(data?.items ?? []));
+    hasNext = data?.hasNext ?? false;
+    page += 1;
+  }
+  return courses;
+};
+
+// data: { courseCode, courseName, courseDetail, offering }
+export const createAdminCourse = (data) =>
+  request({ method: "post", url: "/api/admin/courses", data });
+
+// 보낸 값만 바뀐다. { courseName, courseDetail, hidden }
+export const updateAdminCourse = (courseId, data) =>
+  request({ method: "patch", url: `/api/admin/courses/${courseId}`, data });
+
+export const createAdminOffering = (courseId, data) =>
+  request({
+    method: "post",
+    url: `/api/admin/courses/${courseId}/offerings`,
+    data,
+  });
+
+export const updateAdminOffering = (offeringId, data) =>
+  request({
+    method: "patch",
+    url: `/api/admin/course-offerings/${offeringId}`,
+    data,
+  });

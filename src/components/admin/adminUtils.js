@@ -21,6 +21,13 @@ export const formatDate = (value) => {
   return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
 };
 
+// "2026-12-28T21:05:00" → "2026.12.28 21:05"
+export const formatDateTime = (value) => {
+  const date = parseDate(value);
+  if (!date) return "-";
+  return `${formatDate(value)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
 // 오늘 - 신청일 (날짜 기준 일수)
 export const daysSince = (value) => {
   const date = parseDate(value);
@@ -63,3 +70,17 @@ export const redirectOnAuthError = (error, navigate) => {
   }
   return false;
 };
+
+// 주소의 검색 조건 읽기. 잘못된 값은 ""(전체)로 본다.
+export const readOption = (params, name, labels) => {
+  const value = params.get(name) ?? "";
+  return Object.hasOwn(labels, value) ? value : "";
+};
+
+export const readId = (params, name) => {
+  const value = params.get(name) ?? "";
+  return /^\d+$/.test(value) ? value : "";
+};
+
+export const readKeyword = (params, maxLength) =>
+  (params.get("keyword") ?? "").trim().slice(0, maxLength);
