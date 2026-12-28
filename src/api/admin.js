@@ -143,6 +143,14 @@ export const getAdminMaterials = (params) =>
 export const deleteAdminMaterial = (materialId) =>
   request({ method: "delete", url: `/api/admin/materials/${materialId}` });
 
+// 회원 목록 (최근 가입순). 학번과 이메일은 가려진 값으로 온다.
+// filters: { keyword, status } — 닉네임은 부분 일치, 학번·이메일은 전체 일치
+export const getAdminUsers = (params) => getPage("/api/admin/users", params);
+
+// 로그인 잠금을 풀고 실패 횟수를 0으로 되돌린다.
+export const unlockAdminUser = (userId) =>
+  request({ method: "post", url: `/api/admin/users/${userId}/unlock` });
+
 // 숨긴 강의를 포함한 전체 강의. 한 번에 50개까지만 와서 다음 페이지가 없을 때까지 반복한다.
 export const getAdminCourses = async () => {
   const courses = [];

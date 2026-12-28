@@ -21,6 +21,13 @@ export const formatDate = (value) => {
   return `${date.getFullYear()}.${pad(date.getMonth() + 1)}.${pad(date.getDate())}`;
 };
 
+// "2026-12-28T21:05:00" → "2026.12.28 21:05"
+export const formatDateTime = (value) => {
+  const date = parseDate(value);
+  if (!date) return "-";
+  return `${formatDate(value)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
 // 오늘 - 신청일 (날짜 기준 일수)
 export const daysSince = (value) => {
   const date = parseDate(value);
