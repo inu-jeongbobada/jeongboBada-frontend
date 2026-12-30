@@ -15,6 +15,7 @@ import logoImg from "../assets/logo.png";
 
 import { getMeCached, clearMeCache } from "../api/admin";
 import { logout } from "../api/auth";
+import getProfileImage from "../utils/getProfileImage";
 import logError from "../utils/logError";
 
 function Header() {
@@ -30,6 +31,7 @@ function Header() {
 
   const isLoggedIn = Boolean(localStorage.getItem("accessToken"));
   const isAdmin = user?.role === "ADMIN";
+  const profileImage = getProfileImage(user?.studentId);
 
   useEffect(() => {
     if (!isLoggedIn) return;
@@ -160,7 +162,15 @@ function Header() {
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
               >
-                <span className={styles.profileAvatar} />
+                {profileImage ? (
+                  <img
+                    src={profileImage}
+                    className={styles.profileAvatar}
+                    alt=""
+                  />
+                ) : (
+                  <span className={styles.profileAvatar} />
+                )}
                 <span className={styles.profileNickname}>
                   {user?.nickname || "사용자"}
                 </span>
