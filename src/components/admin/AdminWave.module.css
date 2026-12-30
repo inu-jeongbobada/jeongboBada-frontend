@@ -1,0 +1,49 @@
+/* 화면이 아니라 페이지 맨 아래에 있고, 내용 뒤에 깔린다 */
+.wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 120px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.back,
+.front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  fill: #c8d2ff;
+  fill-opacity: 0.4;
+  animation: flow linear infinite;
+}
+
+.back {
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.front {
+  animation-duration: 20s;
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back,
+  .front {
+    animation: none;
+  }
+}

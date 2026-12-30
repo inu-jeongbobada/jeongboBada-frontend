@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import AdminRoute from "../../components/admin/AdminRoute";
 import AdminLayout from "../../components/admin/AdminLayout";
+import AdminDashboard from "./AdminDashboard";
 import AdminVerifications from "./AdminVerifications";
 import AdminVerificationDetail from "./AdminVerificationDetail";
 import AdminMembers from "./AdminMembers";
@@ -15,7 +16,7 @@ function AdminRoutes() {
     <Routes>
       <Route element={<AdminRoute />}>
         <Route element={<AdminLayout />}>
-          <Route index element={<Navigate to="verifications" replace />} />
+          <Route index element={<AdminDashboard />} />
           <Route path="verifications" element={<AdminVerifications />} />
           <Route
             path="verifications/:userId"
@@ -25,7 +26,7 @@ function AdminRoutes() {
           <Route path="courses" element={<AdminCourses />} />
           <Route path="reviews" element={<AdminReviews />} />
           <Route path="materials" element={<AdminMaterials />} />
-          <Route path="*" element={<Navigate to="verifications" replace />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
       </Route>
     </Routes>

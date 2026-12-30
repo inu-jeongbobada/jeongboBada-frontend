@@ -3,10 +3,12 @@ import { useState } from "react";
 import styles from "../../components/admin/AdminList.module.css";
 import { getAdminCoursePage } from "../../api/admin";
 import {
+  Badge,
+  DetailPane,
   ListBody,
+  ListFooter,
   ListToolbar,
   Notice,
-  Pagination,
 } from "../../components/admin/AdminListParts";
 import {
   CourseCreatePanel,
@@ -60,37 +62,44 @@ function AdminCourses() {
 
   return (
     <div className={styles.page}>
-      <p className={styles.code}>D-1</p>
-      <h1 className={styles.title}>강의·교수 관리</h1>
-      <p className={styles.desc}>
-        강의와 학기별 분반을 등록하고 수정합니다. 강의는 삭제하지 않고 사용자
-        화면에서 숨깁니다.
-      </p>
-
-      {/* 뒤로 가기 등으로 주소의 조건이 바뀌면 key로 입력값도 맞춘다. */}
-      <CourseFilters
-        key={list.filterKey}
-        initial={list.filters}
-        onSearch={list.search}
-        onCreate={() => setPanel("create")}
-      />
+      <div className={styles.pageHeader}>
+        <div>
+          <p className={styles.code}>D-1</p>
+          <h1 className={styles.title}>강의·교수 관리</h1>
+        </div>
+        <button
+          type="button"
+          className={styles.primaryButton}
+          onClick={() => setPanel("create")}
+        >
+          강의 등록
+        </button>
+      </div>
 
       <Notice message={list.notice} onClose={() => list.setNotice(null)} />
 
       <div className={styles.split}>
         <div className={styles.splitMain}>
-          <ListToolbar list={list} />
+          <div className={styles.controls}>
+            {/* 뒤로 가기 등으로 주소의 조건이 바뀌면 key로 입력값도 맞춘다. */}
+            <CourseFilters
+              key={list.filterKey}
+              initial={list.filters}
+              onSearch={list.search}
+            />
+            <ListToolbar list={list} />
+          </div>
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>
                 <tr>
                   <th>강의명</th>
-                  <th>학수번호</th>
                   <th>교수</th>
                   <th>학년</th>
                   <th>구분</th>
                   <th>학점</th>
                   <th>노출</th>
+                  <th aria-label="수정" />
                 </tr>
               </thead>
               <ListBody
@@ -111,17 +120,7 @@ function AdminCourses() {
                         course.courseId === panel ? styles.selectedRow : ""
                       }
                     >
-                      <td className={styles.wrapCell}>
-                        <button
-                          type="button"
-                          className={styles.rowButton}
-                          onClick={() => setPanel(course.courseId)}
-                          aria-pressed={course.courseId === panel}
-                        >
-                          {course.courseName}
-                        </button>
-                      </td>
-                      <td>{course.courseCode}</td>
+                      <td className={styles.wrapCell}>{course.courseName}</td>
                       <td className={styles.wrapCell}>
                         {latestProfessors(course.offerings)}
                       </td>
@@ -129,9 +128,20 @@ function AdminCourses() {
                       <td>{TYPE_LABEL[latest?.courseType] ?? "-"}</td>
                       <td>{CREDIT_LABEL[latest?.credits] ?? "-"}</td>
                       <td>
-                        <span className={styles.badge}>
+                        <Badge tone={course.hidden ? undefined : "blue"}>
                           {course.hidden ? "숨김" : "노출"}
-                        </span>
+                        </Badge>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className={styles.rowActionButton}
+                          onClick={() => setPanel(course.courseId)}
+                          aria-label={`${course.courseName} 수정`}
+                          aria-pressed={course.courseId === panel}
+                        >
+                          수정
+                        </button>
                       </td>
                     </tr>
                   );
@@ -139,37 +149,38 @@ function AdminCourses() {
               </ListBody>
             </table>
           </div>
-          <Pagination list={list} />
-          <p className={styles.footnote}>
+          <ListFooter list={list}>
             정렬: 강의명 순 · 교수·학년·구분·학점은 가장 최근 학기 기준
-          </p>
+          </ListFooter>
         </div>
 
-        {panel === "create" ? (
-          <CourseCreatePanel
-            onClose={() => setPanel(null)}
-            onCreated={handleCreated}
-          />
-        ) : selected ? (
-          <CourseEditPanel
-            key={selected.courseId}
-            course={selected}
-            onClose={() => setPanel(null)}
-            onSaved={handleSaved}
-          />
-        ) : (
-          <section className={styles.panel} aria-label="강의 상세">
-            <p className={styles.panelEmpty}>
-              목록에서 강의명을 누르면 강의와 학기·분반을 고칠 수 있어요.
-            </p>
-          </section>
-        )}
+        <DetailPane openKey={panel}>
+          {panel === "create" ? (
+            <CourseCreatePanel
+              onClose={() => setPanel(null)}
+              onCreated={handleCreated}
+            />
+          ) : selected ? (
+            <CourseEditPanel
+              key={selected.courseId}
+              course={selected}
+              onClose={() => setPanel(null)}
+              onSaved={handleSaved}
+            />
+          ) : (
+            <section className={styles.panel} aria-label="강의 상세">
+              <p className={styles.panelEmpty}>
+                목록에서 수정을 누르면 강의와 학기·분반을 고칠 수 있어요.
+              </p>
+            </section>
+          )}
+        </DetailPane>
       </div>
     </div>
   );
 }
 
-function CourseFilters({ initial, onSearch, onCreate }) {
+function CourseFilters({ initial, onSearch }) {
   const [keyword, setKeyword] = useState(initial.keyword);
 
   const handleSubmit = (event) => {
@@ -191,13 +202,6 @@ function CourseFilters({ initial, onSearch, onCreate }) {
       />
       <button type="submit" className={styles.primaryButton}>
         조회
-      </button>
-      <button
-        type="button"
-        className={styles.outlineButton}
-        onClick={onCreate}
-      >
-        강의 등록
       </button>
     </form>
   );
