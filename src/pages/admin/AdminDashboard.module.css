@@ -1,0 +1,261 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1280px;
+}
+
+.page h2,
+.page p {
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.code {
+  font-size: 12px;
+  color: var(--admin-muted);
+}
+
+.title {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--admin-title);
+}
+
+.loadedAt {
+  font-size: 13px;
+  color: var(--admin-muted);
+}
+
+/* 인사 배너 */
+.banner {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--admin-primary);
+  color: #fff;
+}
+
+.bannerWave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.whale {
+  position: absolute;
+  top: 14px;
+  right: 5.71%;
+}
+
+.bannerText {
+  position: absolute;
+  top: 40px;
+  left: 32px;
+}
+
+.bannerText h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.bannerText p {
+  margin-top: 12px;
+  font-size: 16px;
+  color: rgb(255 255 255 / 92%);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.retryButton {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: var(--admin-accent);
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background: var(--admin-soft);
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--admin-title);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.moreLink {
+  font-size: 13px;
+  color: var(--admin-primary);
+  text-decoration: none;
+}
+
+.moreLink:hover {
+  text-decoration: underline;
+}
+
+/* 가입 승인 대기 */
+.pendingCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pendingLabel {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--admin-accent);
+}
+
+.pendingCount {
+  font-size: 16px;
+  color: var(--admin-title);
+}
+
+.pendingCount strong {
+  font-size: 36px;
+  line-height: 52px;
+}
+
+.pendingSub {
+  font-size: 13px;
+  color: var(--admin-muted);
+}
+
+.primaryLink {
+  flex-shrink: 0;
+  padding: 0 15px;
+  border-radius: 10px;
+  background: var(--admin-primary);
+  font-size: 13px;
+  line-height: 38px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.primaryLink:hover {
+  background: var(--admin-primary-dark);
+}
+
+/* 오늘 지표 */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 85px;
+  padding: 0 18px;
+  border: 1px solid #dfe5ff;
+  border-radius: 12px;
+  background: var(--admin-bg);
+}
+
+.metricIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #dfe5ff;
+}
+
+.metricLabel {
+  font-size: 13px;
+  color: var(--admin-muted);
+}
+
+.metricValue {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--admin-primary);
+}
+
+.metricValue strong {
+  font-size: 24px;
+  color: var(--admin-title);
+}
+
+/* 오래된 가입 신청 */
+.tableWrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.table th,
+.table td {
+  height: 45px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--admin-row-line);
+  text-align: left;
+}
+
+.table th {
+  border-bottom-color: var(--admin-line);
+  background: var(--admin-soft);
+  font-weight: 500;
+  color: var(--admin-accent);
+}
+
+.table .stateCell {
+  height: 120px;
+  text-align: center;
+  white-space: normal;
+  color: var(--admin-muted);
+}

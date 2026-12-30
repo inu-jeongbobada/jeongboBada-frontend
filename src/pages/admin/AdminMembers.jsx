@@ -3,12 +3,14 @@ import { useState } from "react";
 import styles from "../../components/admin/AdminList.module.css";
 import { getAdminUsers, unlockAdminUser } from "../../api/admin";
 import {
+  Badge,
   ConfirmDialog,
+  DetailPane,
   FilterSelect,
   ListBody,
+  ListFooter,
   ListToolbar,
   Notice,
-  Pagination,
 } from "../../components/admin/AdminListParts";
 import useAdminList from "../../components/admin/useAdminList";
 import {
@@ -24,6 +26,13 @@ const STATUS_LABEL = {
   LOCKED: "로그인 잠금",
   PENDING: "승인 대기",
   REJECTED: "반려",
+};
+
+const STATUS_TONE = {
+  ACTIVE: "blue",
+  LOCKED: "red",
+  PENDING: "purple",
+  REJECTED: "red",
 };
 
 // keyword는 학번·이메일일 수 있어 주소에 남기지 않는다 (useAdminList의 privateKeyword).
@@ -55,23 +64,21 @@ function AdminMembers() {
     <div className={styles.page}>
       <p className={styles.code}>C-1</p>
       <h1 className={styles.title}>회원 관리</h1>
-      <p className={styles.desc}>
-        회원 상태를 확인하고 로그인 잠금을 해제합니다. 학번과 이메일은 일부만
-        표시됩니다.
-      </p>
 
-      {/* 뒤로 가기 등으로 조건이 바뀌면 key로 입력값도 맞춘다. */}
-      <MemberFilters
-        key={list.filterKey}
-        initial={list.filters}
-        onSearch={list.search}
-      />
+      <div className={styles.controls}>
+        {/* 뒤로 가기 등으로 조건이 바뀌면 key로 입력값도 맞춘다. */}
+        <MemberFilters
+          key={list.filterKey}
+          initial={list.filters}
+          onSearch={list.search}
+        />
+        <ListToolbar list={list} />
+      </div>
 
       <Notice message={list.notice} onClose={() => list.setNotice(null)} />
 
       <div className={styles.split}>
         <div className={styles.splitMain}>
-          <ListToolbar list={list} />
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>
@@ -122,53 +129,57 @@ function AdminMembers() {
               </ListBody>
             </table>
           </div>
-          <Pagination list={list} />
-          <p className={styles.footnote}>
-            정렬: 최근 가입 순 · 닉네임은 일부만, 학번과 이메일은 전체를 입력해야
-            검색돼요
-          </p>
+          <ListFooter list={list}>
+            정렬: 최근 가입 순 · 닉네임은 일부만, 학번과 이메일은 전체를
+            입력해야 검색돼요
+          </ListFooter>
         </div>
 
-        <section className={styles.panel} aria-label="회원 상세">
-          {!selected ? (
-            <p className={styles.panelEmpty}>
-              목록에서 닉네임을 누르면 상세 정보가 표시돼요.
-            </p>
-          ) : (
-            <>
-              <div className={styles.panelHeader}>
-                <h2 className={styles.panelTitle}>{selected.nickname}</h2>
-                <StatusBadge status={selected.status} />
-              </div>
-              <dl className={styles.info}>
-                <dt>학번</dt>
-                <dd>{selected.studentId}</dd>
-                <dt>이메일</dt>
-                <dd>{selected.email ?? "-"}</dd>
-                <dt>가입일</dt>
-                <dd>{formatDate(selected.joinedAt)}</dd>
-                <dt>활동</dt>
-                <dd>
-                  후기 {selected.reviewCount} · 자료 {selected.materialCount}
-                </dd>
-                {selected.lockedUntil && (
-                  <>
-                    <dt>잠금 종료</dt>
-                    <dd>{formatDateTime(selected.lockedUntil)}</dd>
-                  </>
-                )}
-              </dl>
-              <button
-                type="button"
-                className={styles.outlineButton}
-                onClick={() => setUnlocking(true)}
-                disabled={list.loading || selected.status !== "LOCKED"}
-              >
-                로그인 잠금 해제
-              </button>
-            </>
-          )}
-        </section>
+        <DetailPane openKey={selectedId}>
+          <section className={styles.panel} aria-label="회원 상세">
+            {!selected ? (
+              <p className={styles.panelEmpty}>
+                목록에서 닉네임을 누르면 상세 정보가 표시돼요.
+              </p>
+            ) : (
+              <>
+                <div className={styles.panelHeader}>
+                  <h2 className={styles.panelTitle}>{selected.nickname}</h2>
+                  <StatusBadge status={selected.status} />
+                </div>
+                <dl className={styles.info}>
+                  <dt>학번</dt>
+                  <dd>{selected.studentId}</dd>
+                  <dt>이메일</dt>
+                  <dd>{selected.email ?? "-"}</dd>
+                  <dt>가입일</dt>
+                  <dd>{formatDate(selected.joinedAt)}</dd>
+                  <dt>활동</dt>
+                  <dd>
+                    후기 {selected.reviewCount} · 자료 {selected.materialCount}
+                  </dd>
+                  {selected.lockedUntil && (
+                    <>
+                      <dt>잠금 종료</dt>
+                      <dd>{formatDateTime(selected.lockedUntil)}</dd>
+                    </>
+                  )}
+                </dl>
+                <div className={styles.panelSection}>
+                  <h3 className={styles.panelSubtitle}>계정 조치</h3>
+                  <button
+                    type="button"
+                    className={`${styles.outlineButton} ${styles.blockButton}`}
+                    onClick={() => setUnlocking(true)}
+                    disabled={list.loading || selected.status !== "LOCKED"}
+                  >
+                    로그인 잠금 해제
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+        </DetailPane>
       </div>
 
       {unlocking && selected && (
@@ -192,7 +203,7 @@ function AdminMembers() {
 
 function StatusBadge({ status }) {
   return (
-    <span className={styles.badge}>{STATUS_LABEL[status] ?? status}</span>
+    <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status] ?? status}</Badge>
   );
 }
 
@@ -211,22 +222,25 @@ function MemberFilters({ initial, onSearch }) {
 
   return (
     <form className={styles.filters} onSubmit={handleSubmit}>
-      <input
-        type="search"
-        name="keyword"
-        className={styles.input}
-        placeholder="학번, 닉네임, 이메일"
-        aria-label="학번, 닉네임, 이메일"
-        maxLength={KEYWORD_MAX}
-        value={draft.keyword}
-        onChange={change}
-      />
+      <label className={styles.filterField}>
+        <span>검색</span>
+        <input
+          type="search"
+          name="keyword"
+          className={styles.input}
+          placeholder="학번, 닉네임, 이메일"
+          maxLength={KEYWORD_MAX}
+          value={draft.keyword}
+          onChange={change}
+        />
+      </label>
       <FilterSelect
         name="status"
         label="상태"
         value={draft.status}
         options={Object.entries(STATUS_LABEL)}
         onChange={change}
+        labeled
       />
       <button type="submit" className={styles.primaryButton}>
         조회

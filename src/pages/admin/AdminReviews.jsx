@@ -4,11 +4,12 @@ import styles from "../../components/admin/AdminList.module.css";
 import { deleteAdminReview, getAdminReviews } from "../../api/admin";
 import {
   ConfirmDialog,
+  DetailPane,
   FilterSelect,
   ListBody,
+  ListFooter,
   ListToolbar,
   Notice,
-  Pagination,
 } from "../../components/admin/AdminListParts";
 import useAdminList from "../../components/admin/useAdminList";
 import useCourseOptions from "../../components/admin/useCourseOptions";
@@ -52,8 +53,10 @@ const readFilters = (params) => ({
 function AdminReviews() {
   const list = useAdminList({ fetchPage: getAdminReviews, readFilters });
   const courses = useCourseOptions();
-  const [expandedId, setExpandedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const [target, setTarget] = useState(null); // 삭제 확인 중인 후기
+
+  const selected = list.items.find((review) => review.reviewId === selectedId);
 
   const handleDelete = async () => {
     let message = "후기를 삭제했어요.";
@@ -64,6 +67,7 @@ function AdminReviews() {
       message = "이미 삭제된 후기예요. 목록을 새로 불러왔어요.";
     }
     setTarget(null);
+    setSelectedId(null);
     list.setNotice(message);
     list.reload();
   };
@@ -72,96 +76,118 @@ function AdminReviews() {
     <div className={styles.page}>
       <p className={styles.code}>E-1</p>
       <h1 className={styles.title}>후기 관리</h1>
-      <p className={styles.desc}>
-        등록된 강의 후기를 확인하고 삭제합니다. 후기는 익명이라 작성자는 표시되지
-        않습니다.
-      </p>
 
-      {/* 뒤로 가기 등으로 주소의 조건이 바뀌면 key로 입력값도 맞춘다. */}
-      <ReviewFilters
-        key={list.filterKey}
-        initial={list.filters}
-        courses={courses}
-        onSearch={list.search}
-      />
-
-      <Notice message={list.notice} onClose={() => list.setNotice(null)} />
-      <ListToolbar list={list} />
-
-      <div className={styles.tableWrap}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>등록일</th>
-              <th>강의</th>
-              <th>교수</th>
-              <th>학기</th>
-              <th>평점</th>
-              <th>내용</th>
-              <th>처리</th>
-            </tr>
-          </thead>
-          <ListBody
-            list={list}
-            columnCount={7}
-            emptyText={
-              list.hasFilter
-                ? "조건에 맞는 후기가 없어요."
-                : "등록된 후기가 없어요."
-            }
-          >
-            {list.items.map((review) => {
-              const expanded = expandedId === review.reviewId;
-              return (
-                <tr key={review.reviewId}>
-                  <td>{formatDate(review.createdAt)}</td>
-                  <td>{review.courseName}</td>
-                  <td>{review.professorName}</td>
-                  <td>{formatSemester(review)}</td>
-                  <td>{RATING_LABEL[review.rating] ?? "-"}</td>
-                  <td className={styles.contentCell}>
-                    {review.content ? (
-                      <button
-                        type="button"
-                        className={`${styles.content} ${expanded ? styles.contentExpanded : ""}`}
-                        onClick={() =>
-                          setExpandedId(expanded ? null : review.reviewId)
-                        }
-                        aria-expanded={expanded}
-                        title={expanded ? "접기" : "전체 내용 보기"}
-                      >
-                        {review.content}
-                      </button>
-                    ) : (
-                      "-"
-                    )}
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      className={styles.deleteButton}
-                      onClick={() => setTarget(review)}
-                    >
-                      삭제
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </ListBody>
-        </table>
+      <div className={styles.controls}>
+        {/* 뒤로 가기 등으로 주소의 조건이 바뀌면 key로 입력값도 맞춘다. */}
+        <ReviewFilters
+          key={list.filterKey}
+          initial={list.filters}
+          courses={courses}
+          onSearch={list.search}
+        />
+        <ListToolbar list={list} />
       </div>
 
-      <Pagination list={list} />
+      <Notice message={list.notice} onClose={() => list.setNotice(null)} />
 
-      <p className={styles.footnote}>
-        정렬: 최근 등록 순 · 내용을 누르면 전체를 볼 수 있어요
-      </p>
+      <div className={styles.split}>
+        <div className={styles.splitMain}>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>등록일</th>
+                  <th>강의</th>
+                  <th>학기</th>
+                  <th>평점</th>
+                  <th>내용</th>
+                </tr>
+              </thead>
+              <ListBody
+                list={list}
+                columnCount={5}
+                emptyText={
+                  list.hasFilter
+                    ? "조건에 맞는 후기가 없어요."
+                    : "등록된 후기가 없어요."
+                }
+              >
+                {list.items.map((review) => {
+                  const isSelected = review.reviewId === selectedId;
+                  return (
+                    <tr
+                      key={review.reviewId}
+                      className={isSelected ? styles.selectedRow : ""}
+                    >
+                      <td>{formatDate(review.createdAt)}</td>
+                      <td className={styles.wrapCell}>{review.courseName}</td>
+                      <td>{formatSemester(review)}</td>
+                      <td>{RATING_LABEL[review.rating] ?? "-"}</td>
+                      <td className={styles.contentCell}>
+                        <button
+                          type="button"
+                          className={styles.content}
+                          onClick={() => setSelectedId(review.reviewId)}
+                          aria-pressed={isSelected}
+                        >
+                          {review.content || "(내용 없음)"}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </ListBody>
+            </table>
+          </div>
+
+          <ListFooter list={list}>
+            정렬: 최근 등록 순 · 후기는 익명이라 작성자는 표시하지 않아요
+          </ListFooter>
+        </div>
+
+        <DetailPane openKey={selectedId}>
+          <section className={styles.panel} aria-label="후기 상세">
+            {!selected ? (
+              <p className={styles.panelEmpty}>
+                목록에서 후기 내용을 누르면 전체 내용이 표시돼요.
+              </p>
+            ) : (
+              <>
+                <div className={styles.panelHeader}>
+                  <h2 className={styles.panelTitle}>
+                    {selected.courseName} · {formatSemester(selected)}
+                  </h2>
+                </div>
+                <dl className={styles.info}>
+                  <dt>교수</dt>
+                  <dd>{selected.professorName}</dd>
+                  <dt>평점</dt>
+                  <dd>{RATING_LABEL[selected.rating] ?? "-"}</dd>
+                  <dt>등록일</dt>
+                  <dd>{formatDate(selected.createdAt)}</dd>
+                </dl>
+                <p className={styles.reviewContent}>
+                  {selected.content || "(내용 없음)"}
+                </p>
+                <button
+                  type="button"
+                  className={`${styles.dangerButton} ${styles.blockButton}`}
+                  onClick={() => setTarget(selected)}
+                  disabled={list.loading}
+                >
+                  삭제
+                </button>
+              </>
+            )}
+          </section>
+        </DetailPane>
+      </div>
 
       {target && (
         <ConfirmDialog
           title="후기를 삭제할까요?"
           confirmLabel="삭제"
+          danger
           onConfirm={handleDelete}
           onClose={() => setTarget(null)}
         >
@@ -172,7 +198,9 @@ function AdminReviews() {
           {target.content && (
             <p className={styles.dialogContent}>{target.content}</p>
           )}
-          <p className={styles.dialogWarning}>삭제한 후기는 되돌릴 수 없어요.</p>
+          <p className={styles.dialogWarning}>
+            삭제한 후기는 되돌릴 수 없어요.
+          </p>
         </ConfirmDialog>
       )}
     </div>

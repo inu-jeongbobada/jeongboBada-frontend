@@ -6,9 +6,9 @@ import {
   ConfirmDialog,
   FilterSelect,
   ListBody,
+  ListFooter,
   ListToolbar,
   Notice,
-  Pagination,
 } from "../../components/admin/AdminListParts";
 import useAdminList from "../../components/admin/useAdminList";
 import useCourseOptions from "../../components/admin/useCourseOptions";
@@ -70,21 +70,19 @@ function AdminMaterials() {
     <div className={styles.page}>
       <p className={styles.code}>G-1</p>
       <h1 className={styles.title}>학습자료 관리</h1>
-      <p className={styles.desc}>
-        등록된 학습자료를 확인하고 삭제합니다. 삭제하면 첨부 파일도 함께
-        지워집니다.
-      </p>
 
-      {/* 뒤로 가기 등으로 주소의 조건이 바뀌면 key로 입력값도 맞춘다. */}
-      <MaterialFilters
-        key={list.filterKey}
-        initial={list.filters}
-        courses={courses}
-        onSearch={list.search}
-      />
+      <div className={styles.controls}>
+        {/* 뒤로 가기 등으로 주소의 조건이 바뀌면 key로 입력값도 맞춘다. */}
+        <MaterialFilters
+          key={list.filterKey}
+          initial={list.filters}
+          courses={courses}
+          onSearch={list.search}
+        />
+        <ListToolbar list={list} />
+      </div>
 
       <Notice message={list.notice} onClose={() => list.setNotice(null)} />
-      <ListToolbar list={list} />
 
       <div className={styles.tableWrap}>
         <table className={styles.table}>
@@ -124,7 +122,7 @@ function AdminMaterials() {
                 <td>
                   <button
                     type="button"
-                    className={styles.deleteButton}
+                    className={styles.rowActionButton}
                     onClick={() => setTarget(material)}
                   >
                     삭제
@@ -136,14 +134,13 @@ function AdminMaterials() {
         </table>
       </div>
 
-      <Pagination list={list} />
-
-      <p className={styles.footnote}>정렬: 최근 등록 순</p>
+      <ListFooter list={list}>정렬: 최근 등록 순</ListFooter>
 
       {target && (
         <ConfirmDialog
           title="학습자료를 삭제할까요?"
           confirmLabel="삭제"
+          danger
           onConfirm={handleDelete}
           onClose={() => setTarget(null)}
         >
