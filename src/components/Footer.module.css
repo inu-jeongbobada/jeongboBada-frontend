@@ -50,3 +50,58 @@
   color: #4564fa;
   cursor: pointer;
 }
+
+/* 글자가 돋보기 그림(왼쪽에서 64% 위치)과 겹치지 않게 왼쪽 여백을 줄임 */
+@media (max-width: 1439px) {
+  .footerText {
+    margin-left: clamp(0px, calc(64vw - 548px), 344px);
+  }
+}
+
+@media (max-width: 860px) {
+  .footer {
+    padding: 0 6%;
+  }
+
+  .footerText {
+    position: relative;
+    z-index: 1;
+    margin-right: 60px;
+    margin-left: 0;
+    word-break: keep-all;
+  }
+
+  .footerText strong {
+    font-size: 16px;
+  }
+
+  .footerSearchIcon {
+    right: 80px;
+    left: auto;
+  }
+
+  .footerArrow {
+    right: 6%;
+  }
+}
+
+@media (max-width: 520px) {
+  .footerText p {
+    font-size: 12px;
+  }
+
+  .footerText strong {
+    font-size: 14px;
+  }
+
+  .footerSearchIcon {
+    right: 48px;
+    width: 120px;
+    height: 134px;
+  }
+
+  .footerArrow {
+    width: 36px;
+    height: 36px;
+  }
+}

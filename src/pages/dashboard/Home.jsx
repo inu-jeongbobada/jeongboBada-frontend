@@ -1,20 +1,48 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  ExternalLink,
-  Bell,
-  UserRound,
-  Mail,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-
 import Header from "../../components/Header";
+import BannerShader from "../../components/home/BannerShader";
+import SiteNotice from "../../components/common/SiteNotice";
+import HeaderWave from "../../components/course-detail/HeaderWave";
 import styles from "./Home.module.css";
-import logoImg from "../../assets/logo.png";
-import bookImg from "../../assets/book-single.png";
-import fileImg from "../../assets/filetext.png";
-import searchImg from "../../assets/search.png";
+import arrowImg from "../../assets/home/arrow.svg";
+import cardArrowImg from "../../assets/home/card-arrow.svg";
+import cardWaveBackImg from "../../assets/home/card-wave-back.svg";
+import cardWaveFrontImg from "../../assets/home/card-wave-front.svg";
+import courseImg from "../../assets/home/card-course.svg";
+import courseDotImg from "../../assets/home/card-course-dot.svg";
+import courseShineImg from "../../assets/home/card-course-shine.svg";
+import professorImg from "../../assets/home/card-professor.svg";
+import reviewImg from "../../assets/home/card-review.svg";
+import bellImg from "../../assets/home/notice-bell.svg";
+import mailImg from "../../assets/home/notice-mail.svg";
+import userImg from "../../assets/home/notice-user.svg";
+
+// 바로가기 카드 (path가 없으면 아직 페이지가 없는 "준비 중" 카드)
+const SHORTCUTS = [
+  {
+    title: "교수 정보",
+    action: "바로가기",
+    path: "/professor/list",
+    icons: [{ image: professorImg, className: styles.professorIcon }],
+  },
+  {
+    title: "강의 정보",
+    action: "바로가기",
+    path: "/course",
+    icons: [
+      { image: courseImg, className: styles.courseIcon },
+      { image: courseShineImg, className: styles.courseShine },
+      { image: courseDotImg, className: styles.courseDot },
+    ],
+  },
+  {
+    // TODO: 후기 작성 페이지가 생기면 path 추가
+    title: "강의 후기",
+    action: "작성하기",
+    icons: [{ image: reviewImg, className: styles.reviewIcon }],
+  },
+];
 
 function Main() {
   const navigate = useNavigate();
@@ -29,41 +57,41 @@ function Main() {
       description:
         "사이트에 없는 궁금한 정보나 정보 오류가 있다면 이메일로 문의 남겨주세요!",
       email: "정보바다 전용 이메일",
-      icon: Mail,
+      icon: mailImg,
     },
     {
       id: 2,
       title: "정보바다 1차 배포",
       description:
         "안녕하세요! 드디어 정보바다의 1차 배포입니다. 대학생활에 필요한 다양한 정보를 한곳에서 편리하게 만나보세요.",
-      icon: Bell,
+      icon: bellImg,
     },
     {
       id: 3,
       title: "추가 인원 상시 모집",
       description:
         "별도의 지원금은 제공되지 않으며, 활동에 따른 비용이 발생할 수 있습니다. 참여 및 비용 부담 가능 여부를 확인 후 지원해 주시기 바랍니다.",
-      icon: UserRound,
+      icon: userImg,
     },
     {
       id: 4,
       title: "새로운 서비스 준비 중",
       description:
         "학생들에게 필요한 새로운 기능과 서비스를 준비하고 있습니다.",
-      icon: Bell,
+      icon: bellImg,
     },
     {
       id: 5,
       title: "문의는 이메일로 남겨주세요",
       description: "서비스 이용 중 궁금한 사항이 있다면 이메일로 문의해주세요.",
-      icon: Mail,
+      icon: mailImg,
     },
     {
       id: 6,
       title: "정보바다 업데이트",
       description:
         "더 편리한 정보 제공을 위해 정보바다 서비스를 개선하고 있습니다.",
-      icon: Bell,
+      icon: bellImg,
     },
   ];
 
@@ -99,6 +127,11 @@ function Main() {
     <div className={styles.page}>
       <Header />
       <section className={styles.hero}>
+        <BannerShader />
+        <div className={styles.heroWave}>
+          <HeaderWave />
+        </div>
+
         <div className={styles.heroContent}>
           <h1>DIVE INTO INFORMATION</h1>
           <p className={styles.heroSubTitle}>Discover, Connect, Explore</p>
@@ -121,106 +154,47 @@ function Main() {
       <section id="shortcut" className={styles.shortcutSection}>
         <div className={styles.container}>
           <div className={styles.shortcutTitle}>
-            <h2>정보바다에 처음 오셨나요?</h2>
+            <h2>
+              정보바다에 <strong>처음 오셨나요?</strong>
+            </h2>
             <p>학생들이 자주 찾는 서비스예요</p>
           </div>
 
           <div className={styles.shortcutList}>
-            <button
-              type="button"
-              className={styles.shortcutCard}
-              onClick={() => navigate("/lab/list")}
-            >
-              <ExternalLink
-                className={styles.externalIcon}
-                size={48}
-                strokeWidth={2}
-              />
+            {SHORTCUTS.map((shortcut, index) => (
+              <button
+                key={shortcut.title}
+                type="button"
+                className={styles.shortcutCard}
+                // 물결 하나가 카드 3개에 이어지도록 카드 순서를 CSS에 전달
+                style={{ "--index": index }}
+                disabled={!shortcut.path}
+                onClick={() => navigate(shortcut.path)}
+              >
+                {shortcut.icons.map((icon) => (
+                  <img
+                    key={icon.image}
+                    src={icon.image}
+                    alt=""
+                    className={icon.className}
+                  />
+                ))}
+                <img src={cardWaveBackImg} alt="" className={styles.cardWaveBack} />
+                <img src={cardWaveFrontImg} alt="" className={styles.cardWaveFront} />
 
-              <img
-                src={bookImg}
-                className={`${styles.cardIcon} ${styles.labIcon}`}
-              />
+                {shortcut.path ? (
+                  <img src={cardArrowImg} alt="" className={styles.cardArrow} />
+                ) : (
+                  <span className={styles.badge}>준비 중</span>
+                )}
 
-              <div className={styles.shortcutText}>
-                <span>
-                  연구실 정보 <br />
-                  바로가기
+                <span className={styles.shortcutText}>
+                  {shortcut.title}
+                  <br />
+                  {shortcut.action}
                 </span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={styles.shortcutCard}
-              onClick={() => navigate("/professor/list")}
-            >
-              <ExternalLink
-                className={styles.externalIcon}
-                size={48}
-                strokeWidth={2}
-              />
-
-              <img
-                src={fileImg}
-                className={`${styles.cardIcon} ${styles.professorIcon}`}
-              />
-
-              <div className={styles.shortcutText}>
-                <span>
-                  교수 정보 <br />
-                  바로가기
-                </span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={styles.shortcutCard}
-              onClick={() => navigate("/grade")}
-            >
-              <ExternalLink
-                className={styles.externalIcon}
-                size={48}
-                strokeWidth={2}
-              />
-
-              <div className={styles.gradeIcon}>
-                <span className={styles.gradeFour}>4.0</span>
-                <span className={styles.gradeThree}>3.5</span>
-              </div>
-
-              <div className={styles.shortcutText}>
-                <span>
-                  내 학점 <br />
-                  바로가기
-                </span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              className={styles.shortcutCard}
-              onClick={() => navigate("/course")}
-            >
-              <ExternalLink
-                className={styles.externalIcon}
-                size={48}
-                strokeWidth={2}
-              />
-
-              <img
-                src={searchImg}
-                className={`${styles.cardIcon} ${styles.lectureIcon}`}
-              />
-
-              <div className={styles.shortcutText}>
-                <span>
-                  강의 정보 <br />
-                  바로가기
-                </span>
-              </div>
-            </button>
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -229,7 +203,7 @@ function Main() {
         <div className={styles.noticeContainer}>
           <div className={styles.noticeTitle}>
             <h2>
-              <span>새로운 공지</span>를 확인하세요
+              <strong>새로운 공지</strong>를 확인하세요
             </h2>
             <p>정보바다의 새로운 소식과 주요 안내사항을 한눈에 확인하세요</p>
           </div>
@@ -240,30 +214,25 @@ function Main() {
               className={styles.sliderButton}
               onClick={handlePreviousNotice}
             >
-              <ChevronLeft size={56} strokeWidth={2.3} />
+              <img src={arrowImg} alt="이전 공지" className={styles.previousArrow} />
             </button>
 
             <div
               key={noticePage}
               className={`${styles.noticeList} ${slideClass ?? ""}`}
             >
-              {visibleNotices.map((notice) => {
-                const Icon = notice.icon;
-                return (
-                  <article key={notice.id} className={styles.noticeCard}>
-                    <div className={styles.noticeText}>
-                      <h3>{notice.title}</h3>
-                      <p>{notice.description}</p>
-                      <span>{notice.email}</span>
-                    </div>
-                    <Icon
-                      className={styles.noticeIcon}
-                      size={64}
-                      strokeWidth={1.8}
-                    />
-                  </article>
-                );
-              })}
+              {visibleNotices.map((notice) => (
+                <article key={notice.id} className={styles.noticeCard}>
+                  <div className={styles.noticeIcon}>
+                    <img src={notice.icon} alt="" />
+                  </div>
+                  <div className={styles.noticeText}>
+                    <h3>{notice.title}</h3>
+                    <p>{notice.description}</p>
+                    {notice.email && <span>{notice.email}</span>}
+                  </div>
+                </article>
+              ))}
             </div>
 
             <button
@@ -271,7 +240,7 @@ function Main() {
               className={styles.sliderButton}
               onClick={handleNextNotice}
             >
-              <ChevronRight size={56} strokeWidth={2.3} />
+              <img src={arrowImg} alt="다음 공지" />
             </button>
           </div>
 
@@ -292,14 +261,7 @@ function Main() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <img src={logoImg} className={styles.footerLogo} />
-        <p>
-          본 사이트는 인천대학교 학생들이 제작한 비공식 학과 정보 서비스입니다
-          <br />
-          사이트에 제공되는 학사·행정 정보는 학교 및 학과 공식 채널과 동일합니다
-        </p>
-      </footer>
+      <SiteNotice />
     </div>
   );
 }
