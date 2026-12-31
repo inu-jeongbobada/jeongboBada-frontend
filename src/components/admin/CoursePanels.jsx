@@ -178,6 +178,7 @@ export function CourseEditPanel({ course, onClose, onSaved }) {
   return (
     <section className={listStyles.panel} aria-label="강의 수정">
       <h2 className={listStyles.panelTitle}>강의 수정 · {course.courseName}</h2>
+      <p className={styles.courseCode}>학수번호 {course.courseCode}</p>
       <form className={styles.form} onSubmit={form.handleSubmit}>
         <CourseFields form={form} />
         <label className={styles.checkbox}>

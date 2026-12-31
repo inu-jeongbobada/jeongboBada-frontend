@@ -12,6 +12,7 @@ import {
 
 import styles from "./Header.module.css";
 import logoImg from "../assets/logo.png";
+import logoNameImg from "../assets/logo-name.svg";
 
 import { getMeCached, clearMeCache } from "../api/admin";
 import { logout } from "../api/auth";
@@ -112,12 +113,10 @@ function Header() {
   return (
     <>
       <header className={styles.header}>
-        <img
-          src={logoImg}
-          className={styles.logo}
-          alt="정보바다"
-          onClick={() => navigate("/")}
-        />
+        <div className={styles.logo} onClick={() => navigate("/")}>
+          <img src={logoImg} className={styles.logoImage} alt="정보바다" />
+          <img src={logoNameImg} className={styles.logoName} alt="" />
+        </div>
 
         <nav className={styles.nav}>
           <NavLink
@@ -145,7 +144,7 @@ function Header() {
         <div className={styles.actions}>
           {isAdmin && (
             <NavLink to="/admin" className={styles.adminButton}>
-              관리자 페이지
+              관리자<span className={styles.adminButtonRest}> 페이지</span>
             </NavLink>
           )}
 

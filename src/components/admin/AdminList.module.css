@@ -5,36 +5,60 @@
 .code {
   margin: 0;
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .title {
-  margin: 4px 0 8px;
+  margin: 4px 0 24px;
   font-size: 24px;
   font-weight: 700;
-  color: #222;
+  color: var(--admin-title);
 }
 
-.desc {
-  margin: 0 0 24px;
-  font-size: 13px;
-  color: #595959;
+/* 제목 오른쪽에 버튼이 있는 화면 */
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pageHeader .title {
+  margin-bottom: 0;
+}
+
+/* 검색 조건(왼쪽)과 총 건수·새로고침(오른쪽) */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 /* 필터 */
 .filters {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   gap: 8px;
-  margin-bottom: 20px;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--admin-muted);
 }
 
 .input,
 .select {
   height: 36px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
+  border: 1px solid var(--admin-input-line);
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   font-size: 13px;
@@ -52,7 +76,7 @@
 
 .input:focus,
 .select:focus {
-  outline: 2px solid #333;
+  outline: 2px solid var(--admin-primary);
   outline-offset: -1px;
 }
 
@@ -77,7 +101,7 @@
   top: 50%;
   right: 10px;
   transform: translateY(-50%);
-  color: #4a4a4a;
+  color: var(--admin-accent);
   pointer-events: none;
 }
 
@@ -85,7 +109,7 @@
   flex-basis: 100%;
   margin: 0;
   font-size: 12px;
-  color: #b42318;
+  color: var(--admin-danger);
 }
 
 /* 안내 */
@@ -96,8 +120,8 @@
   gap: 12px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  border: 1px solid #d0d0d0;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 10px;
   background: #fff;
   font-size: 13px;
   color: #222;
@@ -108,36 +132,36 @@
   background: transparent;
   font-size: 18px;
   line-height: 1;
-  color: #595959;
+  color: var(--admin-muted);
   cursor: pointer;
 }
 
 .toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-left: auto;
 }
 
 .total {
   font-size: 13px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .outlineButton {
   height: 36px;
   padding: 0 14px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   font-size: 13px;
-  color: #222;
+  color: var(--admin-accent);
   cursor: pointer;
 }
 
 .outlineButton:hover:not(:disabled) {
-  background: #f0f0f0;
+  background: var(--admin-soft);
 }
 
 .outlineButton:disabled {
@@ -148,8 +172,8 @@
 /* 표 */
 .tableWrap {
   overflow-x: auto;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 15px;
   background: #fff;
 }
 
@@ -162,19 +186,19 @@
 
 .table th {
   height: 44px;
-  padding: 0 16px;
-  background: #f7f7f7;
-  border-bottom: 1px solid #e5e5e5;
+  padding: 0 14px;
+  background: var(--admin-soft);
+  border-bottom: 1px solid var(--admin-line);
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
-  color: #333;
+  color: var(--admin-accent);
 }
 
 .table td {
-  height: 58px;
-  padding: 0 16px;
-  border-bottom: 1px solid #efefef;
+  height: 54px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--admin-row-line);
   white-space: nowrap;
 }
 
@@ -184,7 +208,7 @@
 
 .table td.contentCell {
   width: 100%;
-  min-width: 260px;
+  min-width: 180px;
   max-width: 0;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -198,10 +222,11 @@
   white-space: normal;
 }
 
+/* 누르면 상세 패널에 전체 내용이 나온다 */
 .content {
   display: block;
   width: 100%;
-  padding: 0;
+  padding: 4px 0;
   overflow: hidden;
   border: none;
   background: transparent;
@@ -213,67 +238,117 @@
   cursor: pointer;
 }
 
-.contentExpanded {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+.content:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .primaryButton,
-.deleteButton {
+.dangerButton {
+  height: 36px;
   padding: 0 14px;
   border: none;
-  border-radius: 4px;
-  background: #333;
+  border-radius: 10px;
+  background: var(--admin-primary);
   font: inherit;
   font-size: 13px;
   color: #fff;
   cursor: pointer;
 }
 
-.primaryButton {
-  height: 36px;
+.primaryButton:hover:not(:disabled) {
+  background: var(--admin-primary-dark);
 }
 
-.deleteButton {
-  height: 34px;
+.dangerButton {
+  background: var(--admin-danger);
 }
 
-.primaryButton:hover:not(:disabled),
-.deleteButton:hover {
-  background: #111;
+.dangerButton:hover:not(:disabled) {
+  background: #a81f1f;
 }
 
-.primaryButton:disabled {
-  background: #b0b0b0;
+.primaryButton:disabled,
+.dangerButton:disabled {
+  background: var(--admin-disabled);
   cursor: not-allowed;
+}
+
+.rowActionButton {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  color: var(--admin-accent);
+  cursor: pointer;
+}
+
+.rowActionButton:hover {
+  background: var(--admin-soft);
 }
 
 .stateCell {
   height: 160px !important;
   text-align: center;
   white-space: normal !important;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .errorText {
   margin: 0 0 12px;
-  color: #b42318;
+  color: var(--admin-danger);
+}
+
+.listFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .footnote {
-  margin: 16px 0 0;
-  font-size: 12px;
-  color: #595959;
+  margin: 0;
+  font-size: 13px;
+  color: var(--admin-muted);
 }
 
 .pagination {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 16px;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.pageButton {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
   font-size: 13px;
-  color: #222;
+  color: var(--admin-accent);
+  cursor: pointer;
+}
+
+.pageButton:hover:not(:disabled) {
+  background: var(--admin-soft);
+}
+
+.pageButton:disabled {
+  color: var(--admin-disabled);
+  cursor: not-allowed;
+}
+
+.pageButton.pageActive {
+  border-color: var(--admin-primary);
+  background: var(--admin-primary);
+  color: #fff;
 }
 
 /* 삭제 확인 창 */
@@ -282,7 +357,7 @@
   margin: auto;
   padding: 24px;
   border: none;
-  border-radius: 8px;
+  border-radius: 15px;
   background: #fff;
   color: #222;
 }
@@ -300,7 +375,7 @@
 .dialogMeta {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .dialogContent {
@@ -309,8 +384,8 @@
   padding: 12px;
   overflow-y: auto;
   overflow-wrap: anywhere;
-  border-radius: 4px;
-  background: #f7f7f7;
+  border-radius: 10px;
+  background: var(--admin-soft);
   font-size: 14px;
   line-height: 1.6;
   white-space: pre-wrap;
@@ -330,12 +405,13 @@
 /* 목록 + 상세 패널 2단 */
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  /* 630px: 강의 표의 모든 칸이 잘리지 않는 폭 */
+  grid-template-columns: minmax(630px, 3fr) minmax(300px, 2fr);
   align-items: start;
   gap: 20px;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1300px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -345,8 +421,17 @@
   min-width: 0;
 }
 
+.splitMain .controls {
+  margin-bottom: 12px;
+}
+
+.detailPane {
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+
 .selectedRow {
-  background: #efefef;
+  background: var(--admin-selected);
 }
 
 .rowButton {
@@ -363,19 +448,39 @@
 
 .badge {
   display: inline-block;
-  padding: 3px 9px;
-  border: 1px solid #bdbdbd;
+  padding: 4px 9px;
   border-radius: 999px;
-  background: #fff;
+  background: #eef0f5;
   font-size: 12px;
+  line-height: 15px;
   white-space: nowrap;
-  color: #333;
+  color: var(--admin-muted);
+}
+
+.badgeBlue {
+  background: #dfe5ff;
+  color: var(--admin-accent);
+}
+
+/* 선택한 줄의 배경과 색이 비슷해 묻히지 않게 한다 */
+.selectedRow .badgeBlue {
+  background: #fff;
+}
+
+.badgeRed {
+  background: #ffe9e9;
+  color: var(--admin-danger);
+}
+
+.badgePurple {
+  background: #f1e2ff;
+  color: #5b2a86;
 }
 
 .panel {
   padding: 24px 20px;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 15px;
   background: #fff;
 }
 
@@ -383,7 +488,7 @@
   margin: 40px 0;
   font-size: 13px;
   text-align: center;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .panelHeader {
@@ -399,7 +504,7 @@
   overflow-wrap: anywhere;
   font-size: 18px;
   font-weight: 700;
-  color: #222;
+  color: var(--admin-title);
 }
 
 .info {
@@ -412,10 +517,37 @@
 }
 
 .info dt {
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .info dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+.panelSection {
+  padding-top: 20px;
+  border-top: 1px solid var(--admin-row-line);
+}
+
+.panelSubtitle {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--admin-title);
+}
+
+.blockButton {
+  width: 100%;
+}
+
+.reviewContent {
+  margin: 0 0 20px;
+  padding: 14px 12px;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  background: var(--admin-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
 }

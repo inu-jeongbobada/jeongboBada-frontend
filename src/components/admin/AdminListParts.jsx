@@ -23,7 +23,7 @@ export function Notice({ message, onClose }) {
   );
 }
 
-// 총 건수와 새로고침
+// 총 건수와 새로고침. 검색 조건 줄의 오른쪽 끝에 둔다.
 export function ListToolbar({ list }) {
   return (
     <div className={styles.toolbar}>
@@ -80,41 +80,114 @@ export function ListBody({ list, columnCount, emptyText, children }) {
   );
 }
 
-export function Pagination({ list }) {
+const PAGE_BUTTONS = 5; // 한 번에 보여줄 페이지 번호 수
+
+function Pagination({ list }) {
   const { loading, page, changePage } = list;
   const totalPages = list.data?.totalPages ?? 0;
   if (loading || totalPages <= 1) return null;
+
+  // 지금 페이지를 가운데 두고, 처음과 끝에서는 범위를 넘지 않게 한다.
+  const count = Math.min(PAGE_BUTTONS, totalPages);
+  const first = Math.min(
+    Math.max(0, page - Math.floor(count / 2)),
+    totalPages - count,
+  );
+  const pages = Array.from({ length: count }, (_, index) => first + index);
 
   return (
     <nav className={styles.pagination} aria-label="페이지 이동">
       <button
         type="button"
-        className={styles.outlineButton}
+        className={styles.pageButton}
         onClick={() => changePage(page - 1)}
         disabled={page === 0}
+        aria-label="이전 페이지"
       >
-        이전
+        &lt;
       </button>
-      <span aria-current="page">
-        {page + 1} / {totalPages}
-      </span>
+      {pages.map((number) => (
+        <button
+          key={number}
+          type="button"
+          className={`${styles.pageButton} ${number === page ? styles.pageActive : ""}`}
+          onClick={() => changePage(number)}
+          aria-label={`${number + 1}페이지`}
+          aria-current={number === page ? "page" : undefined}
+        >
+          {number + 1}
+        </button>
+      ))}
       <button
         type="button"
-        className={styles.outlineButton}
+        className={styles.pageButton}
         onClick={() => changePage(page + 1)}
         disabled={page + 1 >= totalPages}
+        aria-label="다음 페이지"
       >
-        다음
+        &gt;
       </button>
     </nav>
   );
 }
 
+// 표 아래 줄: 왼쪽 설명, 오른쪽 페이지 번호
+export function ListFooter({ list, children }) {
+  return (
+    <div className={styles.listFooter}>
+      <p className={styles.footnote}>{children}</p>
+      <Pagination list={list} />
+    </div>
+  );
+}
+
+const BADGE_TONE = {
+  blue: styles.badgeBlue,
+  red: styles.badgeRed,
+  purple: styles.badgePurple,
+};
+
+// tone이 없으면 회색
+export function Badge({ tone, children }) {
+  return (
+    <span className={`${styles.badge} ${BADGE_TONE[tone] ?? ""}`}>
+      {children}
+    </span>
+  );
+}
+
+// 목록 옆 상세 패널 자리. 화면이 좁아 패널이 표 아래에 있으면, 항목을 고를 때 패널로 이동한다.
+export function DetailPane({ openKey, children }) {
+  const paneRef = useRef(null);
+
+  useEffect(() => {
+    if (openKey == null) return;
+    const pane = paneRef.current;
+    const stacked = pane.offsetTop > pane.previousElementSibling.offsetTop;
+    if (stacked) pane.scrollIntoView({ block: "start" });
+  }, [openKey]);
+
+  return (
+    <div ref={paneRef} className={styles.detailPane}>
+      {children}
+    </div>
+  );
+}
+
 // options: [[값, 표시 이름]]
-export function FilterSelect({ name, label, value, options, onChange, wide }) {
+// labeled: 이름을 선택칸 위에 따로 보여준다.
+export function FilterSelect({
+  name,
+  label,
+  value,
+  options,
+  onChange,
+  wide,
+  labeled,
+}) {
   // 선택지를 아직 못 받았어도 주소로 들어온 조건이 "전체"로 보이지 않게 한다.
   const unknown = value && !options.some(([option]) => option === value);
-  return (
+  const select = (
     <div className={styles.selectWrap}>
       <select
         name={name}
@@ -123,7 +196,7 @@ export function FilterSelect({ name, label, value, options, onChange, wide }) {
         value={value}
         onChange={onChange}
       >
-        <option value="">{label} 전체</option>
+        <option value="">{labeled ? "전체" : `${label} 전체`}</option>
         {unknown && (
           <option value={value}>
             {label} #{value}
@@ -137,6 +210,13 @@ export function FilterSelect({ name, label, value, options, onChange, wide }) {
       </select>
       <ChevronDown size={14} className={styles.selectIcon} aria-hidden="true" />
     </div>
+  );
+  if (!labeled) return select;
+  return (
+    <label className={styles.filterField}>
+      <span>{label}</span>
+      {select}
+    </label>
   );
 }
 
@@ -166,10 +246,11 @@ export function AdminDialog({ title, busy, onClose, children }) {
   );
 }
 
-// 확인 창. onConfirm이 실패하면 창을 닫지 않고 오류를 보여준다.
+// 확인 창. onConfirm이 실패하면 창을 닫지 않고 오류를 보여준다. danger: 되돌릴 수 없는 작업
 export function ConfirmDialog({
   title,
   confirmLabel,
+  danger,
   onConfirm,
   onClose,
   children,
@@ -210,7 +291,7 @@ export function ConfirmDialog({
         </button>
         <button
           type="button"
-          className={styles.primaryButton}
+          className={danger ? styles.dangerButton : styles.primaryButton}
           onClick={handleConfirm}
           disabled={submitting}
         >

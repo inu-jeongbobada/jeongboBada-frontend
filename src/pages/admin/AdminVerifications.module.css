@@ -5,20 +5,20 @@
 .code {
   margin: 0;
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .title {
   margin: 4px 0 8px;
   font-size: 24px;
   font-weight: 700;
-  color: #222;
+  color: var(--admin-title);
 }
 
 .desc {
   margin: 0 0 24px;
   font-size: 13px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 /* 탭 */
@@ -26,7 +26,7 @@
   display: flex;
   gap: 4px;
   margin-bottom: 20px;
-  border-bottom: 1px solid #d9d9d9;
+  border-bottom: 1px solid var(--admin-line);
 }
 
 .tab {
@@ -38,7 +38,7 @@
   background: transparent;
   font: inherit;
   font-size: 14px;
-  color: #595959;
+  color: var(--admin-muted);
   cursor: pointer;
 }
 
@@ -47,9 +47,9 @@
 }
 
 .tabActive {
-  border-bottom-color: #222;
+  border-bottom-color: var(--admin-primary);
   font-weight: 700;
-  color: #222;
+  color: var(--admin-primary);
 }
 
 /* 안내 */
@@ -60,8 +60,8 @@
   gap: 12px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  border: 1px solid #d0d0d0;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 10px;
   background: #fff;
   font-size: 13px;
   color: #222;
@@ -72,7 +72,7 @@
   background: transparent;
   font-size: 18px;
   line-height: 1;
-  color: #595959;
+  color: var(--admin-muted);
   cursor: pointer;
 }
 
@@ -85,17 +85,17 @@
 .outlineButton {
   height: 36px;
   padding: 0 14px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   font-size: 13px;
-  color: #222;
+  color: var(--admin-accent);
   cursor: pointer;
 }
 
 .outlineButton:hover:not(:disabled) {
-  background: #f0f0f0;
+  background: var(--admin-soft);
 }
 
 .outlineButton:disabled {
@@ -106,8 +106,8 @@
 /* 표 */
 .tableWrap {
   overflow-x: auto;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 15px;
   background: #fff;
 }
 
@@ -120,19 +120,19 @@
 
 .table th {
   height: 44px;
-  padding: 0 16px;
-  background: #f7f7f7;
-  border-bottom: 1px solid #e5e5e5;
+  padding: 0 14px;
+  background: var(--admin-soft);
+  border-bottom: 1px solid var(--admin-line);
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
-  color: #333;
+  color: var(--admin-accent);
 }
 
 .table td {
-  height: 58px;
-  padding: 0 16px;
-  border-bottom: 1px solid #efefef;
+  height: 54px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--admin-row-line);
   white-space: nowrap;
 }
 
@@ -152,30 +152,35 @@
 
 .badge {
   display: inline-block;
-  padding: 3px 9px;
-  border: 1px solid #bdbdbd;
+  padding: 4px 9px;
   border-radius: 999px;
+  background: #eef0f5;
   font-size: 12px;
-  color: #333;
+  line-height: 15px;
+  color: var(--admin-muted);
+}
+
+.PENDING {
+  background: #f1e2ff;
+  color: #5b2a86;
 }
 
 .APPROVED {
-  border-color: #333;
-  background: #333;
-  color: #fff;
+  background: #dfe5ff;
+  color: var(--admin-accent);
 }
 
 .REJECTED {
-  border-style: dashed;
-  color: #595959;
+  background: #ffe9e9;
+  color: var(--admin-danger);
 }
 
 .reviewButton {
   height: 34px;
   padding: 0 14px;
   border: none;
-  border-radius: 4px;
-  background: #333;
+  border-radius: 10px;
+  background: var(--admin-primary);
   font: inherit;
   font-size: 13px;
   color: #fff;
@@ -183,23 +188,23 @@
 }
 
 .reviewButton:hover {
-  background: #111;
+  background: var(--admin-primary-dark);
 }
 
 .stateCell {
   height: 160px !important;
   text-align: center;
   white-space: normal !important;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .errorText {
   margin: 0 0 12px;
-  color: #b42318;
+  color: var(--admin-danger);
 }
 
 .footnote {
   margin: 16px 0 0;
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }

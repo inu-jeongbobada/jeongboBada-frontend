@@ -13,7 +13,7 @@
 .breadcrumb {
   margin: 0;
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .breadcrumbLink {
@@ -29,7 +29,7 @@
   margin: 4px 0 0;
   font-size: 24px;
   font-weight: 700;
-  color: #222;
+  color: var(--admin-title);
 }
 
 .headerActions {
@@ -40,8 +40,8 @@
 .notice {
   margin-bottom: 16px;
   padding: 12px 16px;
-  border: 1px solid #d0d0d0;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 10px;
   background: #fff;
   font-size: 13px;
   color: #222;
@@ -55,11 +55,11 @@
   gap: 12px;
   min-height: 240px;
   margin-top: 20px;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 15px;
   background: #fff;
   font-size: 14px;
-  color: #595959;
+  color: var(--admin-muted);
   text-align: center;
 }
 
@@ -68,12 +68,12 @@
 .toolButton {
   height: 36px;
   padding: 0 14px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   font-size: 13px;
-  color: #222;
+  color: var(--admin-accent);
   cursor: pointer;
 }
 
@@ -83,7 +83,7 @@
 
 .outlineButton:hover:not(:disabled),
 .toolButton:hover:not(:disabled) {
-  background: #f0f0f0;
+  background: var(--admin-soft);
 }
 
 .outlineButton:disabled,
@@ -114,8 +114,8 @@
 
 .card {
   padding: 20px;
-  border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 15px;
   background: #fff;
 }
 
@@ -123,7 +123,7 @@
   margin: 0 0 14px;
   font-size: 16px;
   font-weight: 700;
-  color: #222;
+  color: var(--admin-title);
 }
 
 /* 서류 미리보기 */
@@ -152,8 +152,8 @@
   align-items: flex-start;
   height: 720px;
   overflow: auto;
-  border: 1px dashed #bdbdbd;
-  background: #ececec;
+  border: 1px dashed var(--admin-button-line);
+  background: var(--admin-bg);
 }
 
 .docStage {
@@ -184,7 +184,7 @@
   gap: 12px;
   margin: auto;
   font-size: 14px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .viewerMessage p {
@@ -194,7 +194,7 @@
 .caption {
   margin: 12px 0 0;
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 /* 신청 정보 */
@@ -207,7 +207,7 @@
 }
 
 .info dt {
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .info dd {
@@ -218,7 +218,7 @@
 
 .hint {
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 /* 체크리스트 */
@@ -241,6 +241,11 @@
   cursor: pointer;
 }
 
+.checkLabel input,
+.radioLabel input {
+  accent-color: var(--admin-primary);
+}
+
 /* 처리 */
 .modeButtons {
   display: grid;
@@ -250,25 +255,25 @@
 
 .modeButton {
   height: 44px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
+  border: 1px solid var(--admin-button-line);
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   font-size: 14px;
-  color: #222;
+  color: var(--admin-accent);
   cursor: pointer;
 }
 
 .modeActive {
-  border-color: #333;
-  background: #333;
+  border-color: var(--admin-primary);
+  background: var(--admin-primary);
   color: #fff;
 }
 
 .approveText {
   margin: 14px 0 0;
   font-size: 13px;
-  color: #333;
+  color: #222;
 }
 
 .reasons {
@@ -284,7 +289,7 @@
   margin-bottom: 4px;
   padding: 0;
   font-size: 13px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .otherWrap {
@@ -296,15 +301,15 @@
   width: 100%;
   min-height: 72px;
   padding: 10px 12px 22px;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
+  border: 1px solid var(--admin-input-line);
+  border-radius: 10px;
   font: inherit;
   font-size: 13px;
   resize: vertical;
 }
 
 .textarea:focus {
-  outline: 2px solid #333;
+  outline: 2px solid var(--admin-primary);
   outline-offset: -1px;
 }
 
@@ -318,9 +323,9 @@
 
 .popupPreview {
   padding: 12px 14px;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
-  background: #fafafa;
+  border: 1px solid var(--admin-card-line);
+  border-radius: 10px;
+  background: #fff;
 }
 
 .popupPreview p {
@@ -330,7 +335,7 @@
 .popupLabel {
   margin-bottom: 6px !important;
   font-size: 12px;
-  color: #595959;
+  color: var(--admin-muted);
 }
 
 .popupTitle {
@@ -342,7 +347,7 @@
 .popupBody {
   margin-top: 4px !important;
   font-size: 13px;
-  color: #333;
+  color: #222;
 }
 
 .submitButton {
@@ -350,8 +355,8 @@
   height: 48px;
   margin-top: 16px;
   border: none;
-  border-radius: 4px;
-  background: #333;
+  border-radius: 10px;
+  background: var(--admin-primary);
   font: inherit;
   font-size: 15px;
   color: #fff;
@@ -359,22 +364,22 @@
 }
 
 .submitButton:hover:not(:disabled) {
-  background: #111;
+  background: var(--admin-primary-dark);
 }
 
 .submitButton:disabled {
-  background: #bdbdbd;
+  background: var(--admin-disabled);
   cursor: not-allowed;
 }
 
 .processed {
   margin: 0;
   font-size: 14px;
-  color: #333;
+  color: #222;
 }
 
 .errorText {
   margin: 12px 0 0;
   font-size: 13px;
-  color: #b42318;
+  color: var(--admin-danger);
 }
