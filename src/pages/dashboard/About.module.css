@@ -43,136 +43,266 @@
 }
 
 .featureSection {
-  margin: 0 96px;
-  padding: 104px 0 88px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 117px 0 0;
 }
 
-.sectionHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 44px;
-}
-
-.sectionHeader h2 {
-  margin: 0;
-  color: #4564fa;
-  font-size: 48px;
+.sectionTitle {
+  margin: 0 0 53px;
+  color: #0c174f;
+  font-size: 32px;
   font-weight: 600;
-}
-
-.feedbackButton {
-  padding: 9px 20px;
-  border: none;
-  border-radius: 26px;
-  background: #4564fa;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.feedbackButton:hover {
-  background: #4055ee;
+  line-height: 36px;
 }
 
 .featureList {
   display: grid;
-  grid-template-columns: repeat(3, 384px);
-  justify-content: center;
-  gap: 48px;
+  grid-template-columns: repeat(3, minmax(0, 384px));
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .featureItem {
   position: relative;
-  padding-bottom: 95px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 127px;
 }
 
 .featureCard {
-  min-height: 280px;
-  padding: 24px 40px;
+  flex: 1;
+  min-height: 282px;
+  padding: 21px 24px 72px 41px;
   border-radius: 26px;
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
-  box-sizing: border-box;
+  box-shadow: 0 4px 19.5px -3px rgba(0, 0, 0, 0.25);
+  word-break: keep-all;
 }
 
 .featureCard h3 {
-  margin: 0 0 20px;
-  color: #1c398e;
+  margin: 0 0 27px;
+  color: #0c174f;
   font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
 }
 
-.featureCard ul {
+.featureCard ul,
+.teamItem ul {
   margin: 0;
   padding-left: 18px;
   color: #6f6c6c;
   font-size: 12px;
-  line-height: 2.6;
+  line-height: 30px;
 }
 
 .featureIcon {
   position: absolute;
+  bottom: 0;
   left: 50%;
-  bottom: -24px;
-  width: 176px;
-  height: 176px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 185px;
+  height: 185px;
+  overflow: hidden;
   transform: translateX(-50%);
   border-radius: 50%;
   background: #4564fa;
 }
 
 .featureIcon img {
-  width: 112px;
+  position: absolute;
   height: auto;
 }
 
+.professorImage {
+  top: 31.4%;
+  left: 17.8%;
+  width: 64.1%;
+}
+
+.courseImage {
+  top: 34.1%;
+  left: 19.5%;
+  width: 61.1%;
+}
+
+.moreImage {
+  top: 34.1%;
+  left: 13%;
+  width: 74.6%;
+}
+
+/* 동그라미 3개에 걸친 물결에서 각각에 해당하는 부분만 보임 */
+.featureIcon .waveFront {
+  bottom: -6.6%;
+  left: calc(-37.9% - var(--index) * 233.2%);
+  width: 612.8%;
+  max-width: none;
+}
+
+.featureIcon .waveBack {
+  bottom: -6.6%;
+  left: calc(-114.5% - var(--index) * 233.2%);
+  width: 689.4%;
+  max-width: none;
+}
+
 .teamBox {
-  position: relative;
-  height: 288px;
-  margin-top: 120px;
-  padding: 120px 96px 36px;
-  border-radius: 26px;
+  min-height: 282px;
+  margin-top: 125px;
+  padding: 29px 41px;
+  border-radius: 15px;
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
-  box-sizing: border-box;
+  box-shadow: 0 4px 19.5px -3px rgba(0, 0, 0, 0.25);
 }
 
 .teamBadge {
-  position: absolute;
-  top: 28px;
-  left: 40px;
-  padding: 4px 32px;
-  border-radius: 26px;
-  background: #a1b1ff;
+  width: 133px;
+  margin: 0 0 43px;
+  border-radius: 100px;
+  background: #0c174f;
   color: #ffffff;
   font-size: 20px;
+  font-weight: 600;
+  line-height: 36px;
+  text-align: center;
 }
 
 .teamList {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
+  grid-template-columns: 420fr 397fr 264fr;
+  padding: 0 42px;
 }
 
 .teamItem h3 {
-  margin: 0 0 12px;
+  margin: 0 0 5px;
   color: #6f6c6c;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 30px;
 }
 
-.teamItem p {
-  margin: 5px 0;
-  color: #6f6c6c;
-  font-size: 12px;
-  text-indent: 24px;
-  line-height: 2;
+/* 양옆 여백이 필요한 너비 */
+@media (max-width: 1439px) {
+  .heroText {
+    margin-right: 6%;
+    word-break: keep-all;
+  }
+
+  .featureSection {
+    margin: 0 6%;
+  }
+
+  .featureCard {
+    padding-left: 24px;
+  }
+
+  .featureCard li {
+    margin-bottom: 8px;
+    line-height: 1.8;
+  }
 }
 
-.member {
-  margin-left: 4px;
+@media (max-width: 860px) {
+  .hero {
+    height: 520px;
+  }
+
+  .heroText {
+    margin-left: 6%;
+  }
+
+  .heroText h1 {
+    font-size: 36px;
+  }
+
+  .heroText p {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+
+  .featureSection {
+    padding-top: 72px;
+  }
+
+  .sectionTitle {
+    margin-bottom: 32px;
+    font-size: 28px;
+  }
+
+  .featureList {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    gap: 48px;
+  }
+
+  .featureItem {
+    padding-bottom: 80px;
+  }
+
+  .featureCard {
+    min-height: 0;
+  }
+
+  .featureCard h3 {
+    margin-bottom: 16px;
+  }
+
+  .featureCard ul,
+  .teamItem ul {
+    font-size: 14px;
+  }
+
+  .featureIcon {
+    width: 128px;
+    height: 128px;
+  }
+
+  .teamBox {
+    min-height: 0;
+    margin-top: 72px;
+  }
+
+  .teamBadge {
+    margin-bottom: 24px;
+  }
+
+  .teamList {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    height: 440px;
+  }
+
+  .heroText h1 {
+    font-size: 26px;
+  }
+
+  .heroText p {
+    font-size: 14px;
+  }
+
+  .sectionTitle {
+    font-size: 24px;
+  }
+
+  .teamBox {
+    padding: 24px 20px;
+  }
+
+  .teamBadge {
+    width: 104px;
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  .teamItem h3 {
+    font-size: 15px;
+  }
 }
