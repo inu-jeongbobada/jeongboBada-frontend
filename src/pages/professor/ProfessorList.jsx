@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { fetchProfessors, getCachedProfessors } from "../../api/professors";
 import useFetch from "../../hooks/useFetch";
+import BannerWave from "../../components/professor-list/BannerWave";
 import ProfessorCard from "../../components/professor-list/ProfessorCard";
 import ListNotice from "../../components/professor-list/ListNotice";
 import ProfessorSearchBar from "../../components/professor-list/ProfessorSearchBar";
@@ -52,8 +53,9 @@ export default function ProfessorList() {
     <>
       <Header />
       <main className={`${page.page} ${styles.listPage}`}>
-        {/* 회색 영역 + 제목 */}
+        {/* 파란 배너 + 제목 */}
         <section className={styles.hero}>
+          <BannerWave className={styles.heroWave} />
           <div className={page.container}>
             <h1 className={styles.heroTitle}>교수님 정보</h1>
           </div>

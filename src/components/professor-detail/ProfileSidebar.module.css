@@ -9,7 +9,8 @@
 .photo {
   width: clamp(200px, 6.39vw + 154px, 246px);
   aspect-ratio: 246 / 273; /* 시안 비율 */
-  background: #b8b8b8;
+  border-radius: 30px 30px 30px 0; /* 왼쪽 아래만 각지게 */
+  background: linear-gradient(#fff, #f5f5f5);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -20,6 +21,7 @@
 .photo svg {
   width: 45%;
   height: auto;
+  stroke: #4563ff;
 }
 
 .photo img {
@@ -29,15 +31,16 @@
 }
 
 .contacts {
-  margin-top: clamp(46px, 2.22vw + 30px, 62px);
+  margin-top: clamp(34px, 2.22vw + 18px, 50px);
 }
 
 .contact {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 1.67vw + 4px, 28px);
-  font-size: 16px;
-  color: #333;
+  gap: clamp(16px, 1.67vw + 10px, 34px);
+  font-size: 18px;
+  font-weight: 500;
+  color: #0c174f;
 }
 
 .contact + .contact {
@@ -46,7 +49,6 @@
 
 .strong {
   font-weight: 600;
-  color: #111;
 }
 
 .text {

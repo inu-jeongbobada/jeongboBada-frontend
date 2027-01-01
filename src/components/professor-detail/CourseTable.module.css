@@ -1,16 +1,18 @@
 /* 담당과목 표 */
 .table {
-  --body-pad: 26px; /* 표 안쪽 여백 */
-  --row-pad: 38px; /* 행 왼쪽 여백 */
-  --row-h: 70px; /* 행 높이 */
+  --body-pad: 30px; /* 표 안쪽 여백 */
+  --row-pad: 48px; /* 행 좌우 여백 */
+  --row-h: 71px; /* 행 높이 */
   --row-gap: 18px; /* 행 사이 간격 */
   --visible-rows: 5; /* 스크롤 없이 보이는 과목 수 */
 
   grid-column: 2;
   margin-top: 10px;
   /* 고정 너비 (공간이 부족할 때만 줄어듦) */
-  width: 566px;
+  width: 655px;
   max-width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 /* 헤더와 행의 열 위치 맞춤 */
@@ -22,16 +24,16 @@
 
 .header {
   height: 50px;
-  padding: 0 var(--body-pad) 0 calc(var(--body-pad) + var(--row-pad));
-  background: #858585;
+  padding: 0 calc(var(--body-pad) + var(--row-pad));
+  background: #4563ff;
   color: #fff;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 /* 과목이 많으면 표 안에서 스크롤 */
 .body {
-  background: #d9d9d9;
+  background: #d9dfff;
   padding: var(--body-pad);
   max-height: calc(
     var(--body-pad) * 2 + var(--row-h) * var(--visible-rows) + var(--row-gap) * (var(--visible-rows) - 1)
@@ -42,10 +44,12 @@
 
 .row {
   height: var(--row-h);
-  padding-left: var(--row-pad);
-  background: #858585;
-  color: #fff;
-  font-size: 15px;
+  padding: 0 var(--row-pad);
+  border-radius: 15px;
+  background: #fff;
+  color: #0c174f;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .row + .row {
@@ -58,26 +62,32 @@
 }
 
 .grade {
-  width: 70px;
+  width: 80px;
+  margin: 0 clamp(0px, 5.5vw, 80px) 0 8px;
   text-align: center;
 }
 
 .type {
-  width: 84px;
+  width: 91px;
   text-align: center;
 }
 
 .chip {
   display: inline-block;
-  padding: 8px 10px;
-  background: #b3b3b3;
-  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 15px;
+  background: #4563ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+  white-space: nowrap;
 }
 
 .none {
   padding: 20px 0;
   text-align: center;
-  color: #555;
+  color: #0c174f;
   font-size: 15px;
 }
 
@@ -107,7 +117,8 @@
   }
 
   .grade {
-    width: 56px;
+    width: 48px;
+    margin: 0 8px;
   }
 
   .type {

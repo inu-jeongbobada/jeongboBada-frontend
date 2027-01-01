@@ -6,7 +6,6 @@ import styles from "./InfoSection.module.css";
 // text: 제목 아래 설명 문단, children: 그 밖의 내용 (예: 담당과목 표)
 export default function InfoSection({
   icon: iconNode,
-  dark,
   actionLabel,
   onAction,
   title,
@@ -14,7 +13,6 @@ export default function InfoSection({
   text,
   children,
 }) {
-  const iconClass = dark ? `${icon.iconCircle} ${styles.iconDark}` : icon.iconCircle;
   const buttonProps = {
     type: "button",
     onClick: onAction,
@@ -26,13 +24,13 @@ export default function InfoSection({
       {actionLabel ? (
         <button
           {...buttonProps}
-          className={`${iconClass} ${styles.iconButton}`}
+          className={`${icon.iconCircle} ${styles.iconButton}`}
           aria-label={actionLabel}
         >
           {iconNode}
         </button>
       ) : (
-        <span className={iconClass}>{iconNode}</span>
+        <span className={icon.iconCircle}>{iconNode}</span>
       )}
       <div className={styles.head}>
         <h2 className={styles.title}>

@@ -9,22 +9,20 @@
   margin-top: clamp(110px, 2.78vw + 90px, 130px);
 }
 
-/* 원형 아이콘 변형 (기본 모양은 IconCircle.module.css) */
-.iconDark {
-  background: #999;
-  color: #333;
-}
-
+/* 누를 수 있는 원형 아이콘 (기본 모양은 IconCircle.module.css) */
 .iconButton {
   padding: 0;
   border: none;
   font: inherit;
   cursor: pointer;
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
-.iconButton:hover {
-  background: #888;
+.iconButton:hover:not(:disabled) {
+  background: #4563ff;
+  color: #fff;
 }
 
 .iconButton:disabled {
@@ -40,9 +38,9 @@
 }
 
 .title {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  color: #1a2346;
+  color: #0c174f;
   margin-right: 12px;
 }
 
@@ -67,9 +65,9 @@
 .text {
   grid-column: 2;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  color: #1a2346;
+  color: #858ba7;
   line-height: 1.6;
 }
 

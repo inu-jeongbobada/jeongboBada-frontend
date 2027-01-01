@@ -1,43 +1,64 @@
 .container {
   /* 화면 너비에 따라 넓어짐 */
-  max-width: clamp(1068px, 74.17vw, 1483px);
+  max-width: clamp(1068px, 76.95vw, 1539px);
 }
 
 .banner {
-  height: clamp(240px, 9.44vw + 172px, 308px);
-  background: #d9d9d9;
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 9.44vw + 175px, 311px);
+  background: #4563ff;
+  box-shadow: 0 30px 40px rgba(69, 99, 255, 0.125);
+}
+
+.bannerWave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 103%; /* 시안처럼 물결 아래쪽이 배너 끝에서 살짝 잘림 (320 / 311) */
+}
+
+/* 페이지 맨 아래 물결 (시안 비율) */
+.footerWave {
+  display: block;
+  width: 100%;
+  height: max(40px, 4.1vw);
 }
 
 .body {
+  position: relative; /* 사진을 배너 물결 위에 표시 */
   display: grid;
   /* 왼쪽 사이드바 너비 240 ~ 360px */
   grid-template-columns: clamp(240px, 16.67vw + 120px, 360px) 1fr;
   column-gap: clamp(28px, 2.78vw + 8px, 48px);
-  padding-bottom: 150px; /* 푸터와의 간격 */
+  padding-bottom: 170px; /* 물결과의 간격 */
 }
 
 /* '교수 소개'를 교수명 줄 높이에 맞춤 */
 .content {
-  padding-top: clamp(56px, 10vw - 16px, 128px);
+  padding-top: clamp(44px, 10vw - 28px, 116px);
   min-width: 0;
 }
 
-/* 담당과목 (간격은 InfoSection과 같게) */
+/* 담당과목 */
 .courseCol {
-  margin-top: clamp(110px, 2.78vw + 90px, 130px);
+  margin-top: clamp(91px, 2.78vw + 71px, 111px);
 }
 
 /* 연구 분야 태그 */
 .tag {
-  padding: 4px 10px;
-  background: #a8a8a8;
-  font-size: 14px;
-  font-weight: 700;
-  color: #111;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: #d9dfff;
+  font-size: 16px;
+  line-height: 19px;
+  font-weight: 600;
+  color: #0c174f;
 }
 
-/* 1680px 이상: 담당과목을 오른쪽 칸으로 */
-@media (min-width: 1680px) {
+/* 1800px 이상: 담당과목을 오른쪽 칸으로 */
+@media (min-width: 1800px) {
   .container {
     max-width: min(92vw, 1840px);
   }
