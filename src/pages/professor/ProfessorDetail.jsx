@@ -7,6 +7,8 @@ import LabLinkModal from "../../components/professor-detail/LabLinkModal";
 import ProfileSidebar from "../../components/professor-detail/ProfileSidebar";
 import InfoSection from "../../components/professor-detail/InfoSection";
 import CourseTable from "../../components/professor-detail/CourseTable";
+import BannerWave from "../../components/professor-list/BannerWave";
+import FooterWave from "../../components/professor-list/FooterWave";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 // 공통 CSS 다음에 불러와야 .container 덮어쓰기 적용
@@ -23,6 +25,10 @@ export default function ProfessorDetail() {
   const [isLabModalOpen, setIsLabModalOpen] = useState(false);
   const closeLabModal = useCallback(() => setIsLabModalOpen(false), []);
 
+  const hasLab =
+    professor &&
+    (professor.lab || professor.labUrl || professor.labIntro || professor.fields.length > 0);
+
   useEffect(() => {
     if (!professor) return;
     const prevTitle = document.title;
@@ -36,7 +42,9 @@ export default function ProfessorDetail() {
     <>
       <Header />
       <main className={page.page}>
-        <div className={styles.banner} />
+        <div className={styles.banner}>
+          <BannerWave className={styles.bannerWave} />
+        </div>
         <div className={`${page.container} ${styles.container}`}>
           {status === "loading" && <p className={page.empty}>교수님 정보를 불러오는 중입니다...</p>}
           {status === "error" && <p className={page.empty}>교수님 정보를 불러오지 못했습니다.</p>}
@@ -50,19 +58,26 @@ export default function ProfessorDetail() {
                 <div>
                   <InfoSection icon={<UserIcon />} title="교수 소개" text={professor.intro} />
 
-                  <InfoSection
-                    icon={<LinkIcon />}
-                    dark
-                    actionLabel="연구실 홈페이지로 이동"
-                    onAction={professor.labUrl ? () => setIsLabModalOpen(true) : undefined}
-                    title={professor.lab}
-                    extra={professor.fields.map((f, i) => (
-                      <span className={styles.tag} key={`${f}-${i}`}>
-                        {f}
-                      </span>
-                    ))}
-                    text={professor.labIntro}
-                  />
+                  {hasLab ? (
+                    <InfoSection
+                      icon={<LinkIcon />}
+                      actionLabel="연구실 홈페이지로 이동"
+                      onAction={professor.labUrl ? () => setIsLabModalOpen(true) : undefined}
+                      title={professor.lab || "연구실"}
+                      extra={professor.fields.map((f, i) => (
+                        <span className={styles.tag} key={`${f}-${i}`}>
+                          {f}
+                        </span>
+                      ))}
+                      text={professor.labIntro}
+                    />
+                  ) : (
+                    <InfoSection
+                      icon={<LinkIcon />}
+                      title="연구실"
+                      text="등록된 연구실 정보가 없습니다."
+                    />
+                  )}
                 </div>
 
                 {/* 담당과목 */}
@@ -78,6 +93,7 @@ export default function ProfessorDetail() {
 
         {isLabModalOpen && <LabLinkModal url={professor.labUrl} onClose={closeLabModal} />}
       </main>
+      <FooterWave className={styles.footerWave} frontOpacity={0.27} />
       <Footer />
     </>
   );

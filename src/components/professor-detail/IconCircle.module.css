@@ -4,16 +4,16 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #d9d9d9;
-  color: #222;
+  background: #d9dfff;
+  color: #4563ff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .iconCircle svg {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
 }
 
 @media (max-width: 720px) {
@@ -23,7 +23,7 @@
   }
 
   .iconCircle svg {
-    width: 20px;
-    height: 20px;
+    width: 27px;
+    height: 27px;
   }
 }

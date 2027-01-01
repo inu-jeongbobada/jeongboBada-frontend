@@ -1,11 +1,13 @@
 .notice {
+  --wave-h: max(90px, 11.46vw); /* 물결 높이 (시안 비율) */
+
   position: relative;
   /* 교수님 카드 목록과의 간격 */
-  padding-top: clamp(80px, 9.72vw + 10px, 150px);
+  padding-top: clamp(64px, 7.4vw, 120px);
   padding-left: 16px;
   padding-right: 16px;
   /* 물결 높이에 맞춘 아래 여백 */
-  padding-bottom: 18%;
+  padding-bottom: calc(var(--wave-h) + 10px);
   background: #fff;
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
   text-align: center;
@@ -34,17 +36,11 @@
   left: 0;
   bottom: 0;
   width: 100%;
-  aspect-ratio: 2252 / 435; /* 시안 비율 */
-  height: auto;
+  height: var(--wave-h);
   display: block;
 }
 
 @media (max-width: 720px) {
-  /* 좁은 화면에서 아래 여백 확보 */
-  .notice {
-    padding-bottom: 24%;
-  }
-
   /* 좁은 화면에서 자동 줄바꿈 */
   .text br {
     display: none;

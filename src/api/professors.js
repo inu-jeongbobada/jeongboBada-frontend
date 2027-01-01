@@ -18,6 +18,19 @@ const COURSE_TYPE_MAP = {
   MAJOR_ADVANCED: "전공심화",
 };
 
+// 연구실 주소를 열 수 있는 웹 주소로 정리 (https://가 없으면 붙이고, 웹 주소가 아니면 빈 값)
+function toLabUrl(value) {
+  const text = typeof value === "string" ? value.trim() : "";
+  if (!text) return "";
+  try {
+    const url = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`);
+    // username이 있으면 이메일(lab@inu.ac.kr)이므로 제외
+    return url.hostname.includes(".") && !url.username ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
 // API 응답 한 건을 화면에서 쓰는 형태로 변환 (값이 없으면 빈 값)
 function toProfessor(d, fallbackId) {
   // 상세 응답의 labDetail은 객체 { labId, labName, labUrl, labDetail, labStudy }
@@ -33,7 +46,7 @@ function toProfessor(d, fallbackId) {
     intro: d.professorDetail ?? "",
     lab: lab?.labName ?? "",
     labIntro: lab?.labDetail ?? "",
-    labUrl: lab?.labUrl ?? "",
+    labUrl: toLabUrl(lab?.labUrl),
     fields: lab?.labStudy ?? [],
     courses: (d.courseList ?? []).map((c) => ({
       name: c.courseName ?? "",

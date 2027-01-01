@@ -1,30 +1,44 @@
 /* 교수님 목록 페이지 */
 
-/* 회색 영역과 검색바가 같이 쓰는 크기 값 */
+/* 배너와 검색바가 같이 쓰는 크기 값 */
 .listPage {
+  --hero-h: clamp(250px, 22.22vw, 320px); /* 배너 높이 */
   --title-gap: 46px; /* 제목 ~ 검색창 */
-  --search-h: 54px; /* 검색창 높이 */
-  --bottom-gap: 62px; /* 검색창 ~ 회색 영역 끝 */
+  --search-h: 55px; /* 검색창 높이 */
+  --bottom-gap: 60px; /* 검색창 ~ 배너 끝 */
 }
 
 @media (max-width: 720px) {
   .listPage {
+    --hero-h: 200px;
     --title-gap: 24px;
     --search-h: 48px;
     --bottom-gap: 40px;
   }
 }
 
-/* 회색 영역 (검색창 자리까지 포함) */
+/* 파란 배너 (검색창 자리까지 포함) */
 .hero {
-  background: #f4f4f4;
-  padding: clamp(56px, 7.4vw, 106px) 0 calc(var(--title-gap) + var(--search-h) + var(--bottom-gap));
+  position: relative;
+  background: #4563ff;
+  display: flex;
+  align-items: flex-end;
+  height: var(--hero-h);
+  padding-bottom: calc(var(--title-gap) + var(--search-h) + var(--bottom-gap));
+}
+
+.heroWave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .heroTitle {
-  font-size: clamp(24px, 0.8vw + 18px, 30px);
+  position: relative; /* 물결 위에 표시 */
+  font-size: clamp(27px, 0.8vw + 23.5px, 35px);
   font-weight: 700;
-  color: #333;
+  color: #fff;
 }
 
 /* 교수님 카드 목록 */
@@ -36,21 +50,21 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-  gap: clamp(16px, 2.2vw, 32px) clamp(16px, 1.5vw, 22px);
+  gap: clamp(16px, 2.2vw, 32px) clamp(16px, 5.97vw, 86px);
 }
 
 /* 검색 결과 없음 */
 .noResult {
-  padding: 140px 0 40px;
+  padding: 95px 0 140px;
   text-align: center;
 }
 
 .noResultIcon {
   display: inline-block;
-  width: 42px;
-  height: 42px;
-  color: #aaa;
-  margin-bottom: 18px;
+  width: 46px;
+  height: 46px;
+  color: #4563ff;
+  margin-bottom: 14px;
 }
 
 .noResultIcon svg {
@@ -60,15 +74,15 @@
 
 .noResultTitle {
   font-size: 20px;
-  font-weight: 700;
-  color: #111;
+  font-weight: 600;
+  color: #0c174f;
   margin-bottom: 36px;
 }
 
 .noResultDesc {
   font-size: 13px;
-  line-height: 1.6;
-  color: #666;
+  line-height: 18px;
+  color: #858ba7;
 }
 
 @media (max-width: 720px) {
