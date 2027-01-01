@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Eye, EyeOff, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Eye, EyeOff, AlertTriangle } from "lucide-react";
 
 import { login } from "../../api/auth";
 import { setResubmitPassword } from "../../utils/resubmitCredential";
@@ -10,17 +10,10 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
 import styles from "./Login.module.css";
-import logoImg from "../../assets/logo.png";
+import CheckCircleIcon from "../../components/common/CheckCircleIcon";
 import VerificationStatusModal from "../../components/verification/VerificationStatusModal";
 
-const MAX_ATTEMPTS = 5; //로그인 실패 허용 횟수
-
 function Login() {
-  /****************************** 테스트 ******************************/
-  // const [testMode, setTestMode] = useState(import.meta.env.DEV);
-  // const [testAttempts, setTestAttempts] = useState(0);
-  /******************************************************************/
-
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -196,6 +189,11 @@ function Login() {
       setErrors({
         studentId: "가입되지 않은 학번입니다",
       });
+
+      setNotice({
+        type: "unregistered",
+        message: "가입되지 않은 학번이에요 회원가입 후 이용해주세요",
+      });
       return;
     }
 
@@ -206,8 +204,7 @@ function Login() {
 
       setNotice({
         type: "mismatch",
-        attempts: null,
-        message: message || "비밀번호가 올바르지 않습니다",
+        message: message || "학번 또는 비밀번호가 일치하지 않아요",
       });
       return;
     }
@@ -224,9 +221,7 @@ function Login() {
 
       setNotice({
         type: "locked",
-        message:
-          message ||
-          "로그인 시도 횟수를 초과했습니다 잠시 후 다시 시도해주세요",
+        message: message || "로그인 5회 실패로 5분 동안 로그인이 제한돼요",
       });
       return;
     }
@@ -258,53 +253,6 @@ function Login() {
 
     setIsLoading(true);
 
-    /*************************** 테스트 ***************************/
-    // if (import.meta.env.DEV && testMode) {
-    //   setErrors({
-    //     studentId: "가입되지 않은 학번입니다",
-    //   });
-
-    //   setNotice({
-    //     type: "unregistered",
-    //     message: "가입되지 않은 학번이에요 회원가입 후 이용해주세요",
-    //   });
-
-    //   setIsLoading(false);
-    //   return;
-    // }
-
-    // if (import.meta.env.DEV && testMode) {
-    //   const nextAttempts = testAttempts + 1;
-
-    //   setTestAttempts(nextAttempts);
-
-    //   if (nextAttempts >= 5) {
-    //     const until = Date.now() + 10 * 60 * 1000;
-
-    //     setLockUntil(until);
-    //     setNow(Date.now());
-
-    //     setNotice({
-    //       type: "locked",
-    //       message: "로그인 5회 실패로 10분 동안 로그인이 제한돼요",
-    //     });
-    //   } else {
-    //     setErrors({
-    //       password: "학번 또는 비밀번호가 일치하지 않습니다",
-    //     });
-
-    //     setNotice({
-    //       type: "mismatch",
-    //       attempts: nextAttempts,
-    //       message: "학번 또는 비밀번호가 일치하지 않아요",
-    //     });
-    //   }
-
-    //   setIsLoading(false);
-    //   return;
-    // }
-    /************************************************************************/
-
     try {
       const result = await login({
         studentId,
@@ -324,7 +272,7 @@ function Login() {
       localStorage.setItem("accessToken", accessToken);
       localStorage.setItem("refreshToken", refreshToken);
 
-      navigate("/", { replace: true });
+      navigate("/", { replace: true, state: { toast: "login" } });
     } catch (error) {
       logError("로그인 실패:", error);
 
@@ -348,17 +296,15 @@ function Login() {
       <main className={styles.loginMain}>
         <section className={styles.loginSection}>
           <img
-            src={logoImg}
+            src="/profile/logo_15.png"
             alt="정보바다 로고"
             className={styles.profileImage}
           />
 
           {showSuccessToast && (
             <div className={styles.successToast} role="status">
-              <CheckCircle2 size={17} />
-              <span>
-                비밀번호가 변경되었습니다 새 비밀번호로 로그인해주세요
-              </span>
+              <CheckCircleIcon size={18} />
+              <span>비밀번호가 변경되었습니다</span>
             </div>
           )}
 
@@ -370,15 +316,8 @@ function Login() {
                 {notice.type === "mismatch" ? (
                   <>
                     {notice.message}
-                    {notice.attempts !== null &&
-                      ` (${notice.attempts}/${MAX_ATTEMPTS}회)`}
-
-                    {notice.attempts !== null && (
-                      <>
-                        <br />
-                        5회 틀리면 10분 동안 로그인이 제한돼요
-                      </>
-                    )}
+                    <br />
+                    5회 틀리면 5분 동안 로그인이 제한돼요
                   </>
                 ) : notice.type === "locked" ? (
                   <>
@@ -445,7 +384,7 @@ function Login() {
                   </button>
                 </div>
 
-                {errors.password && (
+                {errors.password && notice?.type !== "mismatch" && (
                   <span className={styles.errorText}>{errors.password}</span>
                 )}
               </div>
@@ -457,26 +396,18 @@ function Login() {
                 className={styles.loginButton}
                 disabled={isLoading || isLocked}
               >
-                {isLocked ? `${countdown} 후 다시 시도할 수 있어요` : "로그인"}
+                {isLocked
+                  ? `로그인은 ${countdown} 후 다시 시도할 수 있어요`
+                  : "로그인"}
               </button>
 
-              {notice?.type === "locked" ? (
-                <Link to="/password-reset" className={styles.secondaryButton}>
-                  비밀번호 찾기
-                </Link>
-              ) : notice?.type === "unregistered" ? (
-                <Link to="/signup" className={styles.secondaryButton}>
-                  회원가입 하러 가기
-                </Link>
-              ) : (
-                <div className={styles.helpActions}>
-                  <Link to="/password-reset">계정을 잃어버렸어요</Link>
+              <div className={styles.helpActions}>
+                <Link to="/password-reset">계정을 잃어버렸어요</Link>
 
-                  <span className={styles.separator} />
+                <span className={styles.separator} />
 
-                  <Link to="/signup">아직 계정이 없으신가요?</Link>
-                </div>
-              )}
+                <Link to="/signup">아직 계정이 없으신가요?</Link>
+              </div>
             </div>
           </form>
         </section>

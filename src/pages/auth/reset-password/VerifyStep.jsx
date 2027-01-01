@@ -5,7 +5,8 @@ import {
   sendPasswordResetCode,
   verifyPasswordResetCode,
 } from "../../../api/auth";
-import { MAX_ATTEMPTS, RESEND_SECONDS, getError } from "./constants";
+import { RESEND_SECONDS, getError } from "./constants";
+import CheckCircleIcon from "../../../components/common/CheckCircleIcon";
 import SupportButton from "./SupportButton";
 import styles from "../ResetPw.module.css";
 
@@ -28,7 +29,6 @@ export default function VerifyStep({
   setCode,
   codeError,
   setCodeError,
-  attempts,
   codeBlocked,
   expired,
   setExpired,
@@ -60,17 +60,35 @@ export default function VerifyStep({
     ? Math.max(0, Math.ceil((resendDeadline - now) / 1000))
     : 0;
 
+  // 인증번호를 다시 받으라는 경고만 진하게 표시
+  const needsNewCode = codeError.includes("다시 받");
+
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, [setNow]);
 
   useEffect(() => {
-    if (codeDeadline && remainingSeconds === 0 && !expired) {
+    if (codeDeadline && remainingSeconds === 0 && !expired && !codeBlocked) {
       setExpired(true);
       setCodeError("입력 시간이 초과되었으니 인증번호를 다시 받아주세요");
     }
-  }, [codeDeadline, remainingSeconds, expired, setExpired, setCodeError]);
+  }, [
+    codeDeadline,
+    remainingSeconds,
+    expired,
+    codeBlocked,
+    setExpired,
+    setCodeError,
+  ]);
+
+  // 재발송 알림은 3초 뒤에 숨김
+  useEffect(() => {
+    if (!notice) return;
+
+    const timer = window.setTimeout(() => setNotice(""), 3000);
+    return () => window.clearTimeout(timer);
+  }, [notice, setNotice]);
 
   const handleResend = async () => {
     if (loading || resendRemaining > 0 || resendLimited) return;
@@ -178,7 +196,7 @@ export default function VerifyStep({
         </button>
 
         <div className={styles.circleIcon}>
-          <Mail size={24} />
+          <Mail size={28} />
         </div>
 
         <h2 id="verifyTitle" className={styles.modalTitle}>
@@ -229,7 +247,7 @@ export default function VerifyStep({
             <span
               className={`${styles.timer} ${expired ? styles.dangerText : ""}`}
             >
-              <Clock3 size={15} />
+              <Clock3 size={16} />
               {formatTime(remainingSeconds)}
             </span>
 
@@ -248,11 +266,13 @@ export default function VerifyStep({
           </div>
 
           {codeError && (
-            <p className={styles.codeError} role="alert">
+            <p
+              className={`${styles.codeError} ${
+                needsNewCode ? styles.codeErrorStrong : ""
+              }`}
+              role="alert"
+            >
               {codeError}
-              {attempts !== null &&
-                !codeError.includes("/5회") &&
-                ` (${attempts}/${MAX_ATTEMPTS}회)`}
             </p>
           )}
 
@@ -270,29 +290,8 @@ export default function VerifyStep({
             </div>
           )}
 
-          {!codeBlocked && !expired && (
-            <button
-              type="submit"
-              className={styles.primaryButton}
-              disabled={loading || code.length !== 6 || remainingSeconds === 0}
-            >
-              {loading ? "확인 중..." : "확인"}
-            </button>
-          )}
-
-          {expired && !codeBlocked && (
-            <button
-              type="button"
-              className={styles.primaryButton}
-              onClick={handleResend}
-              disabled={loading || resendRemaining > 0 || resendLimited}
-            >
-              인증번호 다시 받기
-            </button>
-          )}
-
           {mailGuide && (
-            <div className={styles.helpBox}>
+            <div className={`${styles.helpBox} ${styles.mailGuide}`}>
               <strong>메일이 오지 않나요?</strong>
               <p>
                 스팸함, 프로모션함을 확인해주세요
@@ -303,10 +302,31 @@ export default function VerifyStep({
               </p>
             </div>
           )}
+
+          {!codeBlocked && (
+            <button
+              type="submit"
+              className={styles.primaryButton}
+              disabled={
+                loading ||
+                expired ||
+                code.length !== 6 ||
+                remainingSeconds === 0
+              }
+            >
+              {loading ? "확인 중..." : "확인"}
+            </button>
+          )}
+
         </form>
       </section>
 
-      {notice && <div className={styles.toast}>{notice}</div>}
+      {notice && (
+        <div className={styles.toast} role="status">
+          <CheckCircleIcon size={18} />
+          {notice}
+        </div>
+      )}
     </div>
   );
 }

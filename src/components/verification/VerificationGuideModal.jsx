@@ -21,11 +21,11 @@ export default function VerificationGuideModal({ onClose }) {
           aria-label="닫기"
           onClick={onClose}
         >
-          <X size={19} />
+          <X size={20} />
         </button>
 
         <div className={styles.modalIcon}>
-          <GraduationCap size={25} />
+          <GraduationCap size={28} />
         </div>
 
         <h2>신분 확인 서류 중 하나를 첨부해주세요</h2>

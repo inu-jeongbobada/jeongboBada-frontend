@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { AlertTriangle } from "lucide-react";
 import { sendPasswordResetCode } from "../../../api/auth";
 import { getError } from "./constants";
 import SupportButton from "./SupportButton";
@@ -112,7 +113,7 @@ export default function FindStep({
 
       {notice && (
         <div className={styles.errorBanner} role="alert">
-          <span>⚠</span>
+          <AlertTriangle size={20} />
           {notice}
         </div>
       )}
@@ -166,7 +167,7 @@ export default function FindStep({
           className={styles.primaryButton}
           disabled={loading}
         >
-          {loading ? "인증번호 보내는 중..." : "인증번호 받기"}
+          {loading ? "인증번호 보내는 중…" : "인증번호 받기"}
         </button>
 
         {notice && (

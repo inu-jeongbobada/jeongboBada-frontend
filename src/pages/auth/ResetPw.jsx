@@ -23,7 +23,6 @@ export default function ResetPw() {
   // 인증번호 관련 상태 (3단계에서 코드 오류 시 2단계로 되돌아가도 유지되도록 여기서 관리)
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState("");
-  const [attempts, setAttempts] = useState(null); //인증 번호 잘못 입력한 횟수
   const [codeBlocked, setCodeBlocked] = useState(false);
   const [expired, setExpired] = useState(false);
   const [resendCount, setResendCount] = useState(0);
@@ -42,7 +41,6 @@ export default function ResetPw() {
   const resetCodeState = () => {
     setCode("");
     setCodeError("");
-    setAttempts(null);
     setCodeBlocked(false);
     setExpired(false);
     setMailGuide(false);
@@ -68,19 +66,15 @@ export default function ResetPw() {
     const { code: errorCode, message } = getError(error);
 
     switch (errorCode) {
-      case "PASSWORD_RESET_CODE_MISMATCH": {
-        const match = message?.match(/\((\d+)\/5회\)/);
-        const count = match ? Number(match[1]) : null;
-        setAttempts(count);
+      // 서버 문구에 틀린 횟수(n/5회)가 들어 있음
+      case "PASSWORD_RESET_CODE_MISMATCH":
         setCodeError(message || "인증번호가 일치하지 않아요");
         break;
-      }
 
       case "PASSWORD_RESET_CODE_ATTEMPTS_EXCEEDED":
         setCodeBlocked(true);
-        setStep(1);
-        setNotice(
-          "인증번호를 5회 잘못 입력했어요 인증번호를 다시 받거나 운영진에게 문의해주세요",
+        setCodeError(
+          "5회 잘못 입력해 인증이 중단되었어요\n인증번호를 다시 받거나 운영진에게 문의해주세요",
         );
         break;
 
@@ -134,7 +128,6 @@ export default function ResetPw() {
           setCode={setCode}
           codeError={codeError}
           setCodeError={setCodeError}
-          attempts={attempts}
           codeBlocked={codeBlocked}
           expired={expired}
           setExpired={setExpired}
