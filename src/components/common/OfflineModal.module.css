@@ -1,19 +1,20 @@
 .dialog {
   position: fixed;
   inset: 0;
-  width: min(100% - 48px, 508px);
+  width: min(100% - 48px, 480px);
   height: fit-content;
   margin: auto;
-  padding: 40px 36px 34px;
+  padding: 40px 36px 36px;
   border: 0;
+  border-radius: 15px;
   outline: none;
   background: #fff;
-  color: #111;
+  color: #0c174f;
   box-sizing: border-box;
 }
 
 .dialog::backdrop {
-  background: rgba(0, 0, 0, 0.28);
+  background: rgba(0, 0, 0, 0.48);
 }
 
 /* 공용 헤더(56px)는 어둡게 덮지 않음 */
@@ -27,21 +28,35 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #ebebeb;
-  color: #333;
+  background: rgba(200, 210, 255, 0.7);
+  color: #4563ff;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 17px;
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0c174f;
+  cursor: pointer;
 }
 
 .title {
-  margin: 22px 0 8px;
-  font-size: 20px;
+  margin: 20px 0 9px;
+  font-size: 22px;
+  line-height: 27px;
   font-weight: 700;
+  word-break: keep-all;
 }
 
 .desc {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
-  color: #666;
+  line-height: 20px;
+  color: rgba(12, 23, 79, 0.5);
   word-break: keep-all;
   text-wrap: balance;
 }
@@ -50,9 +65,47 @@
   display: block;
   width: 52px;
   height: 52px;
-  margin: 32px auto 0;
-  fill: #222;
+  margin: 36px auto 0;
+  fill: #4563ff;
   animation: spin 1.2s steps(12) infinite;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.actions button {
+  flex: 1;
+  height: 52px;
+  border-radius: 15px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.secondary {
+  border: 1px solid rgba(12, 23, 79, 0.5);
+  background: #fff;
+  color: #0c174f;
+}
+
+.primary {
+  border: 0;
+  background: #4563ff;
+  color: #fff;
+}
+
+.restored {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 26px auto -10px;
+  border-radius: 50%;
+  background: #4563ff;
+  color: #fff;
 }
 
 @keyframes spin {
@@ -114,5 +167,24 @@
     width: 36px;
     height: 36px;
     margin-top: 16px;
+  }
+
+  .actions {
+    margin-top: 16px;
+  }
+
+  .actions button {
+    height: 40px;
+  }
+
+  .restored {
+    width: 44px;
+    height: 44px;
+    margin: 12px auto -4px;
+  }
+
+  .restored svg {
+    width: 26px;
+    height: 26px;
   }
 }

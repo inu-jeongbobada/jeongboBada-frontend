@@ -1,16 +1,43 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LockKeyhole, X } from "lucide-react";
+import { CircleCheck, CircleX, Eye, EyeOff, X } from "lucide-react";
 import { resetPassword } from "../../../api/auth";
 import { getError } from "./constants";
 import styles from "../ResetPw.module.css";
 
 const getPasswordRules = (value) => ({
-  length: value.length >= 8 && value.length <= 64,
+  length: value.length >= 8,
+  maxLength: value.length <= 64,
   english: /[a-zA-Z]/.test(value),
   number: /\d/.test(value),
   bytes: new TextEncoder().encode(value).length <= 72,
 });
+
+const RULE_LABELS = [
+  ["length", "8자 이상"],
+  ["english", "영문 포함"],
+  ["number", "숫자 포함"],
+];
+
+// 피그마의 자물쇠 아이콘
+function LockIcon() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="5" y="10.5" width="14" height="10" rx="2" />
+      <path d="M8 10.5v-3a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
 
 function PasswordInput({ value, onChange, placeholder, error, id }) {
   const [visible, setVisible] = useState(false);
@@ -25,6 +52,7 @@ function PasswordInput({ value, onChange, placeholder, error, id }) {
         placeholder={placeholder}
         className={`${styles.input} ${error ? styles.inputError : ""}`}
         autoComplete="new-password"
+        aria-invalid={Boolean(error)}
       />
       <button
         type="button"
@@ -67,7 +95,11 @@ export default function PasswordStep({
     setConfirmError("");
 
     if (!passwordValid) {
-      setPasswordError("영문과 숫자를 포함한 8~64자 비밀번호를 입력해주세요");
+      setPasswordError(
+        rules.maxLength && rules.bytes
+          ? "영문, 숫자를 각 1자 이상 포함해 8자 이상 입력해주세요"
+          : "비밀번호가 너무 길어요 더 짧게 입력해주세요 (최대 64자)",
+      );
       return;
     }
 
@@ -119,12 +151,10 @@ export default function PasswordStep({
       ) {
         handleCodeError(error);
         if (errorCode !== "INVALID_VERIFICATION_CODE") {
-          setStep(
-            errorCode === "PASSWORD_RESET_CODE_ATTEMPTS_EXCEEDED" ? 1 : 2,
-          );
+          setStep(2);
         }
       } else {
-        setPasswordError("변경에 실패했어요. 잠시 후 다시 시도해주세요");
+        setPasswordError("변경에 실패했어요 잠시 후 다시 시도해주세요");
       }
     } finally {
       setLoading(false);
@@ -134,7 +164,7 @@ export default function PasswordStep({
   return (
     <div className={styles.overlay}>
       <section
-        className={styles.modal}
+        className={`${styles.modal} ${styles.resetModal}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="passwordTitle"
@@ -145,11 +175,11 @@ export default function PasswordStep({
           aria-label="닫기"
           onClick={() => navigate("/login")}
         >
-          <X size={20} />
+          <X size={30} strokeWidth={1.2} />
         </button>
 
         <div className={styles.circleIcon}>
-          <LockKeyhole size={23} />
+          <LockIcon />
         </div>
 
         <h2 id="passwordTitle" className={styles.modalTitle}>
@@ -160,7 +190,11 @@ export default function PasswordStep({
         </p>
 
         <form className={styles.passwordForm} onSubmit={handleReset}>
-          <div className={styles.fieldRow}>
+          <div
+            className={`${styles.fieldRow} ${
+              passwordError ? styles.fieldRowError : ""
+            }`}
+          >
             <label htmlFor="newPassword">새 비밀번호</label>
             <div className={styles.fieldContent}>
               <PasswordInput
@@ -169,25 +203,40 @@ export default function PasswordStep({
                 onChange={(value) => {
                   setNewPassword(value);
                   setPasswordError("");
+                  setConfirmError("");
                 }}
                 placeholder="ex. 영문·숫자 각 1자 이상 포함"
                 error={passwordError}
               />
 
               {passwordError && (
-                <p className={styles.fieldError}>{passwordError}</p>
+                <p className={styles.fieldError} role="alert">
+                  {passwordError}
+                </p>
               )}
 
               <div className={styles.ruleList}>
-                <span className={rules.length ? styles.rulePass : ""}>
-                  {rules.length ? "✓" : "○"} 8자 이상
-                </span>
-                <span className={rules.english ? styles.rulePass : ""}>
-                  {rules.english ? "✓" : "○"} 영문 포함
-                </span>
-                <span className={rules.number ? styles.rulePass : ""}>
-                  {rules.number ? "✓" : "○"} 숫자 포함
-                </span>
+                {RULE_LABELS.map(([key, label]) => (
+                  <span
+                    key={key}
+                    className={
+                      !newPassword
+                        ? ""
+                        : rules[key]
+                          ? styles.rulePass
+                          : styles.ruleFail
+                    }
+                  >
+                    {!newPassword ? (
+                      <i className={styles.ruleIdleIcon} />
+                    ) : rules[key] ? (
+                      <CircleCheck size={15} />
+                    ) : (
+                      <CircleX size={15} />
+                    )}
+                    {label}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -203,10 +252,10 @@ export default function PasswordStep({
                   setConfirmError("");
                 }}
                 placeholder="비밀번호를 한 번 더 입력해주세요"
-                error={confirmError}
+                error={confirmError || (confirmPassword && !passwordsMatch)}
               />
               {(confirmError || (confirmPassword && !passwordsMatch)) && (
-                <p className={styles.fieldError}>
+                <p className={styles.fieldError} role="alert">
                   {confirmError || "비밀번호가 일치하지 않아요"}
                 </p>
               )}
@@ -216,7 +265,7 @@ export default function PasswordStep({
           <button
             type="submit"
             className={styles.primaryButton}
-            disabled={loading || !passwordValid || !passwordsMatch}
+            disabled={loading || !newPassword}
           >
             {loading ? "변경 중..." : "비밀번호 변경"}
           </button>

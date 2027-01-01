@@ -1,10 +1,16 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .page {
-  min-height: calc(100vh - 160px);
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 24px 110px;
-  color: #292929;
+  padding: 60px 24px;
+  color: #0c174f;
   box-sizing: border-box;
 }
 
@@ -17,18 +23,21 @@
 .pageTitle {
   margin: 0 0 22px;
   font-size: 26px;
+  line-height: 31px;
   font-weight: 700;
 }
 
 .description {
   margin: 0 0 22px;
-  color: #777;
+  color: rgba(12, 23, 79, 0.5);
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 22px;
+  word-break: keep-all;
 }
 
 .formCard {
-  border: 1px solid #dedede;
+  border: 1px solid rgba(200, 210, 255, 0.7);
+  border-radius: 15px;
   padding: 36px 63px;
   display: flex;
   flex-direction: column;
@@ -39,20 +48,19 @@
 
 .fieldRow {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
+  grid-template-columns: 77px minmax(0, 1fr);
   align-items: start;
-  column-gap: 36px;
 }
 
 .fieldRow > label {
-  padding-top: 14px;
-  font-size: 14px;
+  padding-top: 15px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .fieldContent {
-  width: 300px;
+  min-width: 0;
 }
 
 .inputWrap {
@@ -65,33 +73,34 @@
   height: 48px;
   box-sizing: border-box;
   padding: 0 18px;
-  border: 1px solid #c9c9c9;
-  border-radius: 0;
+  border: 1px solid rgba(200, 210, 255, 0.7);
+  border-radius: 15px;
   background: #fff;
-  color: #292929;
+  color: #0c174f;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   outline: none;
 }
 
 .input::placeholder {
-  color: #aaa;
+  color: #9e9e9e;
 }
 
 .input:focus {
-  border-color: #3868cb;
+  border-color: #4563ff;
 }
 
 .inputError,
 .inputError:focus {
-  border: 2px solid #f02e35;
+  border: 2px solid #ff4f4f;
 }
 
 .fieldError {
   margin: 6px 0 0;
-  color: #ed3037;
-  font-size: 12px;
-  line-height: 1.4;
+  color: #ff4f4f;
+  font-size: 13px;
+  line-height: 16px;
+  word-break: keep-all;
 }
 
 .primaryButton {
@@ -99,65 +108,87 @@
   min-height: 52px;
   padding: 12px;
   border: none;
-  border-radius: 0;
-  background: #333;
+  border-radius: 100px;
+  background: #4563ff;
   color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .primaryButton:disabled {
-  background: #dedede;
-  color: #969696;
+  background: rgba(200, 210, 255, 0.7);
+  color: #4563ff;
   cursor: not-allowed;
 }
 
 .errorBanner {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
-  margin-bottom: 18px;
-  background: #fff0f0;
-  color: #e52c33;
-  font-size: 13px;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 21px;
+  border-radius: 15px;
+  background: #fdecec;
+  color: #ff4f4f;
+  font-size: 14px;
+  line-height: 21px;
   text-align: left;
+  word-break: keep-all;
+}
+
+.errorBanner svg {
+  flex-shrink: 0;
 }
 
 .helpBox {
+  margin: 9px -18px 0;
   padding: 18px;
-  background: #f5f5f5;
-  font-size: 13px;
-  line-height: 1.6;
+  border-radius: 15px;
+  background: #f5f7ff;
+  color: rgba(12, 23, 79, 0.5);
+  font-size: 14px;
+  line-height: 21px;
+  word-break: keep-all;
+}
+
+.helpBox strong {
+  color: #0c174f;
 }
 
 .helpBox p {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
 }
 
 .supportButton {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  min-height: 48px;
+  min-height: 52px;
   padding: 10px;
-  border: 1px solid #333;
+  border: 1px solid rgba(12, 23, 79, 0.5);
+  border-radius: 15px;
   background: #fff;
-  color: #292929;
+  color: #0c174f;
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
+}
+
+.supportButton svg {
+  flex-shrink: 0;
+  fill: currentColor;
 }
 
 .backLink {
   display: block;
-  margin: 22px auto 0;
+  margin: 21px auto 0;
   border: none;
   background: transparent;
-  color: #777;
+  color: #5f5f5f;
+  font: inherit;
   font-size: 14px;
   cursor: pointer;
 }
@@ -170,29 +201,32 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgb(0 0 0 / 25%);
+  background: rgba(0, 0, 0, 0.48);
   box-sizing: border-box;
 }
 
 .modal {
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 480px;
+  max-height: 100%;
+  overflow-y: auto;
   padding: 40px 36px 32px;
   box-sizing: border-box;
+  border-radius: 15px;
   background: #fff;
-  box-shadow: 0 4px 0 rgb(0 0 0 / 10%);
+  color: #0c174f;
 }
 
 .closeButton {
   position: absolute;
-  top: 22px;
-  right: 24px;
-  display: grid;
-  place-items: center;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  padding: 0;
   border: none;
   background: transparent;
-  color: #666;
+  color: #0c174f;
   cursor: pointer;
 }
 
@@ -201,54 +235,60 @@
   place-items: center;
   width: 56px;
   height: 56px;
-  margin-bottom: 18px;
+  margin-bottom: 21px;
   border-radius: 50%;
-  background: #f0f0f0;
+  background: rgba(200, 210, 255, 0.7);
+  color: #4563ff;
 }
 
 .modalTitle {
-  margin: 0 0 18px;
+  margin: 0 0 21px;
   font-size: 22px;
+  line-height: 27px;
   font-weight: 700;
 }
 
 .modalDescription {
-  margin: 0 0 24px;
-  color: #777;
+  margin: 0 0 22px;
+  color: rgba(12, 23, 79, 0.5);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 21px;
 }
 
 .modalDescription strong {
-  color: #292929;
+  color: #0c174f;
+  overflow-wrap: anywhere;
 }
 
 .codeContainer {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0 22px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 22px;
   cursor: text;
 }
 
 .codeBox {
   display: flex;
+  flex: 0 1 50px;
   align-items: center;
   justify-content: center;
-  height: 60px;
-  border: 2px solid #c5c5c5;
+  height: 58px;
+  border: 1px solid #c8d2ff;
+  border-radius: 15px;
+  box-sizing: border-box;
   background: #fff;
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 700;
 }
 
 .codeBoxActive {
-  border-color: #333;
+  border: 2px solid #4563ff;
 }
 
 .codeBoxError {
-  border-color: #f02e35;
+  border: 2px solid #ff4f4f;
 }
 
 .codeHiddenInput {
@@ -263,41 +303,66 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 22px;
+  margin-bottom: 21px;
   gap: 10px;
 }
 
 .timer {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: #777;
-  font-size: 13px;
+  gap: 6px;
+  color: rgba(12, 23, 79, 0.5);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .dangerText {
-  color: #ed3037;
+  color: #ff4f4f;
 }
 
 .resendLink {
+  padding: 0;
   border: none;
   background: transparent;
-  color: #777;
-  font-size: 13px;
+  color: #4563ff;
+  font: inherit;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .resendLink:disabled {
-  color: #aaa;
+  color: #9e9e9e;
   cursor: not-allowed;
 }
 
 .codeError {
-  margin: -2px 0 20px;
-  color: #ed3037;
+  margin: -4px 0 24px;
+  color: #ff4f4f;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 18px;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.codeErrorStrong {
+  font-weight: 700;
+}
+
+.mailGuide {
+  margin: 0 0 22px;
+  padding: 12px 22px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.mailGuide strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.mailGuide p {
+  margin: 0;
 }
 
 .buttonRow {
@@ -310,71 +375,199 @@
   min-width: 0;
 }
 
+.buttonRow .primaryButton {
+  border-radius: 15px;
+}
+
 .toast {
   position: absolute;
-  top: 90px;
+  top: 83px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 15px 22px;
-  background: #333;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 15px;
+  background: #0c174f;
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
+/* 비밀번호 재설정 팝업 */
+.resetModal {
+  padding: 55px 38px 32px;
+}
+
+.resetModal .closeButton {
+  top: 16px;
+  right: 16px;
+  color: #5f5f5f;
+}
+
+.resetModal .modalTitle {
+  margin-top: 23px;
+}
+
 .resetDescription {
-  margin: -10px 0 36px;
-  color: #777;
+  margin: -13px 0 27px;
+  color: #363b57;
   font-size: 14px;
+  line-height: 17px;
 }
 
 .passwordForm {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 15px;
 }
 
-.eyeButton {
-  position: absolute;
-  top: 50%;
-  right: 14px;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  border: none;
-  background: transparent;
-  color: #666;
-  cursor: pointer;
+.passwordForm .fieldRow {
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+
+.passwordForm .fieldRowError {
+  margin-bottom: 11px;
 }
 
 .passwordForm .input {
   padding-right: 45px;
 }
 
+.passwordForm .inputError {
+  border-width: 1px;
+}
+
+.passwordForm .fieldError {
+  margin-top: 8px;
+  padding-left: 3px;
+  color: #c62828;
+}
+
+.eyeButton {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #858ba7;
+  cursor: pointer;
+}
+
 .ruleList {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 6px 14px;
   margin-top: 8px;
-  color: #999;
-  font-size: 12px;
+  color: #4b516d;
+  font-size: 13px;
+  line-height: 16px;
 }
 
+.fieldError + .ruleList {
+  margin-top: 5px;
+}
+
+.ruleList span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ruleIdleIcon {
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 5px;
+  box-sizing: border-box;
+  border: 1px solid #858ba7;
+  border-radius: 50%;
+}
+
+/* 글자와 아이콘 색이 서로 다름 */
 .rulePass {
-  color: #3269d2;
+  color: #1e5bb8;
+}
+
+.rulePass svg {
+  color: #4563ff;
+}
+
+.ruleFail {
+  color: #c62828;
+}
+
+.ruleFail svg {
+  color: #ff4f4f;
 }
 
 .passwordForm > .primaryButton {
-  margin-top: 4px;
+  margin-top: 14px;
 }
 
-.layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+.passwordForm > .primaryButton:disabled {
+  background: #e0e0e0;
+  color: #8a8a8a;
 }
 
-.layout > main {
-  flex: 1;
-  min-height: 0;
+@media (max-width: 560px) {
+  .page {
+    padding: 40px 24px;
+  }
+
+  .formCard {
+    padding: 24px 20px;
+  }
+
+  .fieldRow,
+  .passwordForm .fieldRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .fieldRow > label {
+    padding-top: 0;
+  }
+
+  .input {
+    font-size: 14px;
+  }
+
+  .helpBox {
+    margin: 0;
+    padding: 16px;
+  }
+
+  .mailGuide {
+    margin-bottom: 22px;
+  }
+
+  .supportButton {
+    font-size: 14px;
+  }
+
+  .modal,
+  .resetModal {
+    padding: 32px 20px 24px;
+  }
+
+  .ruleList {
+    column-gap: 10px;
+  }
+
+  .buttonRow {
+    flex-direction: column;
+  }
+
+  .buttonRow > * {
+    flex: none;
+  }
+
+  .toast {
+    top: 16px;
+  }
 }

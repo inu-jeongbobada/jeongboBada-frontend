@@ -3,21 +3,21 @@
   display: flex;
   flex-direction: column;
   background: #fff;
-  color: #242424;
+  color: #0c174f;
   font-family: inherit;
 }
 
 .main {
-  width: min(552px, calc(100% - 32px));
-  margin: 130px auto 110px;
-  flex: 1;
+  width: min(560px, calc(100% - 48px));
+  margin: auto;
+  padding: 60px 0;
 }
 
 .heading {
   display: flex;
   align-items: baseline;
   gap: 16px;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .heading h1 {
@@ -28,21 +28,20 @@
 
 .heading span {
   font-size: 13px;
-  color: #5f5f5f;
+  color: rgba(12, 23, 79, 0.5);
 }
 
 .row {
   display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  column-gap: 8px;
+  grid-template-columns: 112px minmax(0, 400px);
   align-items: start;
-  margin-bottom: 17px;
+  margin-bottom: 16px;
 }
 
 .row > label {
   font-size: 15px;
   font-weight: 700;
-  padding-top: 12px;
+  padding-top: 15px;
 }
 
 .control {
@@ -50,8 +49,11 @@
 }
 
 .field {
-  min-height: 48px;
-  border: 1px solid #c4c4c4;
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: 1px solid rgba(200, 210, 255, 0.7);
+  border-radius: 15px;
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -60,15 +62,15 @@
 }
 
 .field:focus-within {
-  border-color: #555;
+  border-color: #4563ff;
 }
 
 .field.valid {
-  border: 2px solid #2164d5;
+  border: 2px solid #4563ff;
 }
 
 .field.invalid {
-  border: 2px solid #e12626;
+  border: 2px solid #ff4f4f;
 }
 
 .field input {
@@ -78,19 +80,21 @@
   outline: 0;
   padding: 0 18px;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   background: transparent;
-  height: 45px;
-  color: #242424;
+  height: 100%;
+  color: #0c174f;
 }
 
 .field input::placeholder {
-  color: #a0a0a0;
+  color: #9e9e9e;
 }
 
 .nicknameLine,
 .fileLine {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .nicknameField input {
@@ -100,51 +104,66 @@
 .nicknameField > button,
 .chooseFile {
   flex-shrink: 0;
-  border: 0;
-  background: #333;
-  color: white;
-  padding: 9px 13px;
+  height: 34px;
   margin-right: 6px;
-  font-size: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 100px;
+  background: #4563ff;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
   cursor: pointer;
 }
 
 .nicknameField > button:disabled {
-  background: #dedede;
-  color: #aaa;
+  background: rgba(200, 210, 255, 0.7);
+  color: #4563ff;
   cursor: default;
 }
 
 .statusIcon,
 .statusIconError {
   position: absolute;
-  right: -39px;
-  top: 12px;
-  color: #2164d5;
+  left: calc(100% + 16px);
+  color: #4563ff;
 }
 
 .statusIconError {
-  color: #e12626;
+  color: #ff4f4f;
 }
 
 .hint,
 .errorText,
 .successText {
   margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 16px;
+  word-break: keep-all;
 }
 
 .hint {
-  color: #777;
+  color: rgba(12, 23, 79, 0.5);
 }
 
 .errorText {
-  color: #e12626;
+  color: #ff4f4f;
+}
+
+.errorText a,
+.errorText button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .successText {
-  color: #2164d5;
+  color: #4563ff;
 }
 
 .eyeButton {
@@ -153,8 +172,9 @@
   justify-content: center;
   background: transparent;
   border: 0;
-  color: #666;
-  padding: 10px 14px;
+  color: #0c174f;
+  opacity: 0.7;
+  padding: 10px 15px;
   cursor: pointer;
 }
 
@@ -162,8 +182,9 @@
   display: flex;
   gap: 15px;
   flex-wrap: wrap;
-  margin-top: 8px;
-  font-size: 12px;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 16px;
 }
 
 .rules span {
@@ -173,38 +194,40 @@
 }
 
 .ruleIdle {
-  color: #888;
+  color: rgba(12, 23, 79, 0.5);
 }
 
 .rulePass {
-  color: #2164d5;
+  color: #4563ff;
 }
 
 .ruleFail {
-  color: #e12626;
+  color: #ff4f4f;
 }
 
 .dot {
-  font-size: 16px;
-  line-height: 10px;
+  margin: 0 2px;
 }
 
 .fileLine > .field {
-  padding: 0 6px 0 18px;
+  padding: 0 0 0 17px;
   gap: 8px;
 }
 
 .filePlaceholder {
-  font-size: 14px;
-  color: #aaa;
+  font-size: 15px;
+  color: #9e9e9e;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chooseFile {
   background: #fff;
-  color: #333;
-  border: 1px solid #ccc;
-  margin: 0;
+  color: #0c174f;
+  border: 1px solid #c8d2ff;
 }
 
 .selectedFile {
@@ -212,7 +235,13 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  font-size: 13px;
+  min-width: 0;
+  padding-right: 15px;
+  font-size: 14px;
+}
+
+.selectedFile svg {
+  flex-shrink: 0;
 }
 
 .selectedFile span {
@@ -224,25 +253,27 @@
 
 .selectedFile button {
   border: 0;
+  padding: 0;
   background: transparent;
   display: flex;
   cursor: pointer;
-  color: #666;
+  color: #0c174f;
 }
 
-.dragging {
-  border: 2px dashed #2164d5 !important;
-  background: #eef4ff !important;
+.field.dragging {
+  border: 2px dashed #4563ff;
+  background: #f5f7ff;
 }
 
 .infoButton {
   position: absolute;
   left: calc(100% + 24px);
-  top: 12px;
+  display: flex;
   background: none;
   border: 0;
   cursor: pointer;
-  color: #333;
+  color: #0c174f;
+  opacity: 0.7;
   padding: 0;
 }
 
@@ -256,82 +287,81 @@
 
 .submitButton,
 .primaryButton {
+  width: 400px;
+  max-width: 100%;
   height: 52px;
   border: 0;
-  background: #333;
-  color: white;
+  border-radius: 100px;
+  background: #4563ff;
+  color: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
 
+/* 모두 올바르게 입력하기 전에는 연한 색. 눌러서 빠진 항목을 확인할 수는 있음 */
 .submitButton {
-  width: 400px;
-  max-width: 100%;
   display: block;
-  margin: 20px auto 0;
+  margin: 18px 0 0 112px;
+  background: rgba(200, 210, 255, 0.7);
+  color: #4563ff;
+}
+
+.submitButton.ready {
+  background: #4563ff;
+  color: #fff;
 }
 
 .submitButton:disabled {
-  background: #ddd;
-  color: #999;
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .loginText {
-  text-align: center;
-  font-size: 13px;
-  color: #666;
-  margin: 20px 0 0;
+  font-size: 14px;
+  color: #5f5f5f;
+  margin: 21px 0 0 112px;
 }
 
 .loginText button {
   border: 0;
   background: transparent;
-  color: #333;
+  color: #4563ff;
+  font: inherit;
   cursor: pointer;
   padding: 0;
 }
 
 .errorBanner {
   display: flex;
-  gap: 10px;
+  gap: 15px;
   align-items: center;
-  background: #fdebec;
-  color: #e12626;
-  font-size: 12px;
-  padding: 15px;
-  margin-bottom: 20px;
+  background: #fdecec;
+  color: #ff4f4f;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 21px;
+  padding: 14px 18px;
+  margin: -6px 0 21px;
+  word-break: keep-all;
+}
+
+.errorBanner svg {
+  flex-shrink: 0;
 }
 
 .serverError {
   font-size: 13px;
-  color: #e12626;
-  text-align: center;
-}
-
-.footer {
-  background: #eee;
-  padding: 25px max(40px, 6vw);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.footer small {
-  font-size: 11px;
-  color: #777;
-}
-
-.footer strong {
-  font-size: 15px;
+  color: #ff4f4f;
+  margin: 0 0 0 112px;
 }
 
 .overlay {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(0, 0, 0, 0.46);
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,45 +369,38 @@
 }
 
 .modal {
-  background: white;
+  background: #fff;
+  color: #0c174f;
   width: min(480px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
   padding: 40px 36px 32px;
+  border-radius: 15px;
   position: relative;
   box-sizing: border-box;
 }
 
 .modalClose {
   position: absolute;
-  right: 24px;
-  top: 22px;
+  right: 18px;
+  top: 18px;
+  display: flex;
+  padding: 0;
   background: transparent;
   border: 0;
   cursor: pointer;
-  color: #666;
-}
-
-.completeIcon {
-  background: #eee;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal h2 {
-  font-size: 21px;
-  margin: 20px 0;
+  color: #0c174f;
 }
 
 .leaveModal h2 {
-  margin: 0 0 20px;
+  font-size: 22px;
+  margin: 0 0 12px;
 }
 
 .leaveModal > p {
+  margin: 0;
   font-size: 14px;
-  color: #777;
+  color: rgba(12, 23, 79, 0.5);
 }
 
 .modalActions {
@@ -390,14 +413,18 @@
   flex: 1;
   height: 52px;
   background: #fff;
-  border: 1px solid #ccc;
+  border: 1px solid rgba(12, 23, 79, 0.5);
+  border-radius: 15px;
+  color: #0c174f;
+  font: inherit;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .modalActions button:last-child {
-  background: #333;
+  background: #4563ff;
   color: #fff;
-  border-color: #333;
+  border: 0;
 }
 
 .complete {
@@ -406,37 +433,100 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
+  padding: 60px 24px;
   text-align: center;
 }
 
 .completeIcon {
   width: 72px;
   height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #4563ff;
+  color: #fff;
 }
 
 .complete h1 {
   font-size: 26px;
-  margin: 20px 0;
+  line-height: 31px;
+  margin: 27px 0 20px;
+  word-break: keep-all;
 }
 
 .complete p {
   font-size: 14px;
-  color: #666;
-  line-height: 1.7;
-  margin: 0 0 20px;
+  color: rgba(12, 23, 79, 0.5);
+  line-height: 22px;
+  margin: 0 0 38px;
+  word-break: keep-all;
 }
 
 .complete p strong {
-  color: #222;
-}
-
-.complete .primaryButton {
-  width: min(400px, 100%);
+  color: #4563ff;
+  overflow-wrap: anywhere;
 }
 
 /* Edge 브라우저 기본 비밀번호 보기 버튼 숨기기 */
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
   display: none;
+}
+
+/* 라벨을 입력창 위로 올리고, 옆에 있던 아이콘을 화면 안으로 넣음 */
+@media (max-width: 640px) {
+  .main {
+    padding: 40px 0;
+  }
+
+  .heading {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 24px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .row > label {
+    padding-top: 0;
+  }
+
+  .nicknameLine,
+  .fileLine {
+    gap: 10px;
+  }
+
+  .statusIcon,
+  .statusIconError,
+  .infoButton {
+    position: static;
+    flex-shrink: 0;
+  }
+
+  .field input,
+  .filePlaceholder {
+    font-size: 14px;
+  }
+
+  .submitButton {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .serverError {
+    margin-left: 0;
+  }
+
+  .loginText {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .modal {
+    padding: 36px 20px 24px;
+  }
 }

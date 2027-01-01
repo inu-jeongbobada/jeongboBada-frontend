@@ -37,7 +37,9 @@ export default function VerificationStatusModal({
           <X size={20} />
         </button>
 
-        <div className={styles.iconCircle}>
+        <div
+          className={`${styles.iconCircle} ${isPending ? "" : styles.rejectedIcon}`}
+        >
           {isPending ? <Clock3 size={27} /> : <AlertTriangle size={27} />}
         </div>
 
@@ -61,12 +63,16 @@ export default function VerificationStatusModal({
         ) : (
           <>
             <p className={styles.description}>
-              제출한 서류로 신분 확인이 어려우니, 서류를 다시 업로드해 주세요
+              제출하신 서류로 신분 확인이 어려우니, 서류를 다시 업로드해 주세요
             </p>
 
             <div className={styles.reasonBox}>
-              <strong>반려 사유</strong>
-              <p>{rejectionReason || "반려 사유를 확인할 수 없습니다."}</p>
+              <AlertTriangle size={19} strokeWidth={1.8} />
+
+              <div>
+                <strong>반려 사유</strong>
+                <p>{rejectionReason || "반려 사유를 확인할 수 없습니다"}</p>
+              </div>
             </div>
           </>
         )}
@@ -77,7 +83,7 @@ export default function VerificationStatusModal({
             className={styles.contactButton}
             onClick={openSupportChat}
           >
-            <MessageCircle size={18} />
+            <MessageCircle size={17} fill="currentColor" />
             카카오톡 오픈채팅 문의
           </button>
 

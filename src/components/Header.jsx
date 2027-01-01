@@ -1,15 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import {
-  Search,
-  UserRound,
-  Lock,
-  LogOut,
-  X,
-  CheckCircle2,
-  Sun,
-} from "lucide-react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Search, UserRound, Lock, X } from "lucide-react";
 
+import CheckCircleIcon from "./common/CheckCircleIcon";
+import { LogoutIcon, MyInfoIcon, PasswordIcon } from "./ProfileMenuIcons";
 import styles from "./Header.module.css";
 import logoImg from "../assets/logo.png";
 import logoNameImg from "../assets/logo-name.svg";
@@ -19,14 +13,25 @@ import { logout } from "../api/auth";
 import getProfileImage from "../utils/getProfileImage";
 import logError from "../utils/logError";
 
+// 헤더 아래에 3초 동안 뜨는 알림
+const TOASTS = {
+  login: "로그인에 성공했습니다",
+  logout: "로그아웃 되었어요",
+  comingSoon: "내 정보 페이지는 준비 중이에요",
+};
+
 function Header() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [user, setUser] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [logoutLoading, setLogoutLoading] = useState(false);
-  const [logoutToast, setLogoutToast] = useState(false);
+
+  // 다른 페이지에서 넘어온 알림은 라우터 state로 받음 (예: 로그인 성공 후 메인)
+  const passedToast = location.state?.toast;
+  const [toast, setToast] = useState(passedToast ?? null);
 
   const profileRef = useRef(null);
 
@@ -95,20 +100,25 @@ function Header() {
       setLogoutModalOpen(false);
       setLogoutLoading(false);
 
-      setLogoutToast(true);
-      navigate("/", { replace: true });
+      setToast("logout");
+      navigate("/", { replace: true, state: { toast: "logout" } });
     }
   };
 
   useEffect(() => {
-    if (!logoutToast) return;
+    if (!toast) return;
 
-    const timer = setTimeout(() => {
-      setLogoutToast(false);
-    }, 3000);
+    const timer = setTimeout(() => setToast(null), 3000);
 
     return () => clearTimeout(timer);
-  }, [logoutToast]);
+  }, [toast]);
+
+  // 새로고침하거나 뒤로 가도 알림이 다시 나오지 않도록 이동 상태 제거
+  useEffect(() => {
+    if (!passedToast) return;
+
+    navigate(location.pathname, { replace: true, state: null });
+  }, [passedToast, navigate, location.pathname]);
 
   return (
     <>
@@ -171,26 +181,39 @@ function Header() {
                   <span className={styles.profileAvatar} />
                 )}
                 <span className={styles.profileNickname}>
-                  {user?.nickname || "사용자"}
+                  {user?.nickname || "사용자"}님
                 </span>
               </button>
 
               {profileOpen && (
                 <div className={styles.profileDropdown}>
                   <div className={styles.profileInfo}>
-                    <strong>{user?.nickname || "사용자"}</strong>
-                    <span>{user?.email || ""}</span>
+                    {profileImage ? (
+                      <img
+                        src={profileImage}
+                        className={styles.profileInfoAvatar}
+                        alt=""
+                      />
+                    ) : (
+                      <span className={styles.profileInfoAvatar} />
+                    )}
+
+                    <div className={styles.profileInfoText}>
+                      <strong>{user?.nickname || "사용자"}</strong>
+                      <span>{user?.email || ""}</span>
+                    </div>
                   </div>
 
                   <div className={styles.profileMenu}>
+                    {/* 내 정보 페이지가 아직 없어 "준비 중"으로 막음 */}
                     <button
                       type="button"
                       onClick={() => {
                         setProfileOpen(false);
-                        navigate("/my");
+                        setToast("comingSoon");
                       }}
                     >
-                      <UserRound size={17} />내 정보
+                      <MyInfoIcon />내 정보
                     </button>
 
                     <button
@@ -200,7 +223,7 @@ function Header() {
                         navigate("/password-reset");
                       }}
                     >
-                      <Sun size={17} />
+                      <PasswordIcon />
                       비밀번호 변경
                     </button>
 
@@ -211,7 +234,7 @@ function Header() {
                         setLogoutModalOpen(true);
                       }}
                     >
-                      <LogOut size={17} />
+                      <LogoutIcon />
                       로그아웃
                     </button>
                   </div>
@@ -220,9 +243,13 @@ function Header() {
             </div>
           ) : (
             <>
-              <NavLink to="/my" className={styles.iconButton}>
+              <button
+                type="button"
+                className={styles.iconButton}
+                onClick={() => setToast("comingSoon")}
+              >
                 <UserRound size={24} strokeWidth={1.8} />
-              </NavLink>
+              </button>
 
               <NavLink to="/login" className={styles.iconButton}>
                 <Lock size={24} strokeWidth={1.8} />
@@ -247,7 +274,7 @@ function Header() {
               onClick={() => setLogoutModalOpen(false)}
               disabled={logoutLoading}
             >
-              <X size={19} />
+              <X size={20} />
             </button>
 
             <h2 id="logoutTitle">로그아웃 할까요?</h2>
@@ -276,10 +303,19 @@ function Header() {
         </div>
       )}
 
-      {logoutToast && (
-        <div className={styles.logoutToast} role="status">
-          <CheckCircle2 size={17} />
-          로그아웃 되었어요
+      {(toast === "login" || toast === "logout") && (
+        <div className={styles.toastDim} aria-hidden="true" />
+      )}
+
+      {TOASTS[toast] && (
+        <div
+          className={`${styles.toast} ${
+            toast === "login" ? styles.loginToast : ""
+          }`}
+          role="status"
+        >
+          {toast !== "comingSoon" && <CheckCircleIcon size={18} />}
+          {TOASTS[toast]}
         </div>
       )}
     </>

@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useBeforeUnload, useBlocker } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useBeforeUnload,
+  useBlocker,
+} from "react-router-dom";
 import {
   Check,
+  Circle,
+  CircleCheck,
+  CircleX,
   X,
   Info,
   Eye,
@@ -12,9 +20,11 @@ import {
 
 import { signup, checkNickname } from "../../api/auth";
 import logError from "../../utils/logError";
+import { openSupportChat } from "../../utils/support";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import styles from "./Signup.module.css";
+import CheckCircleIcon from "../../components/common/CheckCircleIcon";
 import VerificationGuideModal from "../../components/verification/VerificationGuideModal";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -23,7 +33,8 @@ const nicknamePattern = /^[가-힣a-zA-Z0-9]{2,10}$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const passwordRules = (value) => ({
-  length: value.length >= 8 && value.length <= 64,
+  length: value.length >= 8,
+  maxLength: value.length <= 64,
   english: /[a-zA-Z]/.test(value),
   number: /\d/.test(value),
   bytes: new TextEncoder().encode(value).length <= 72,
@@ -80,6 +91,24 @@ export default function Signup() {
     nicknameStatus === "available" &&
     nicknameCheckedValue === values.nickname.trim();
 
+  const passwordsMatch =
+    Boolean(values.confirm) && values.password === values.confirm;
+
+  // 모두 올바르게 입력했는지 (가입 버튼 색에 사용)
+  const allValid =
+    nicknameValid &&
+    emailPattern.test(values.email.trim()) &&
+    /^\d{9}$/.test(values.studentId) &&
+    passwordValid &&
+    passwordsMatch &&
+    Boolean(file);
+
+  // 가입 신청을 눌렀을 때 비어 있던 항목이 남아 있는지
+  const hasMissing =
+    submitted &&
+    (Object.keys(values).some((key) => errors[key] && !values[key].trim()) ||
+      Boolean(errors.file && !file && !fileError));
+
   // 모달 타이머 정리
   useEffect(() => {
     return () => clearTimeout(guideTimer.current);
@@ -106,6 +135,11 @@ export default function Signup() {
       ...prev,
       [name]: "",
     }));
+
+    // 비밀번호를 고치면 비밀번호 확인의 이전 오류도 초기화
+    if (name === "password") {
+      setErrors((prev) => ({ ...prev, confirm: "" }));
+    }
 
     if (name === "nickname") {
       nicknameRequest.current += 1;
@@ -234,7 +268,10 @@ export default function Signup() {
     if (!values.password) {
       next.password = "비밀번호를 입력해주세요";
     } else if (!passwordValid) {
-      next.password = "영문과 숫자를 각 1자 이상 포함해 8자 이상 입력해주세요";
+      next.password =
+        rules.maxLength && rules.bytes
+          ? "영문과 숫자를 각 1자 이상 포함해 8자 이상 입력해주세요"
+          : "비밀번호가 너무 길어요 더 짧게 입력해주세요 (최대 64자)";
     }
 
     if (!values.confirm) {
@@ -308,7 +345,15 @@ export default function Signup() {
       } else if (status === 409) {
         switch (code) {
           case "DUPLICATE_STUDENT_ID":
-            nextErrors.studentId = "이미 가입된 학번이에요";
+            nextErrors.studentId = (
+              <>
+                이미 가입된 학번이에요 본인이 아니라면{" "}
+                <button type="button" onClick={openSupportChat}>
+                  카카오톡 오픈채팅
+                </button>
+                으로 문의해주세요
+              </>
+            );
             break;
 
           case "DUPLICATE_NICKNAME":
@@ -317,7 +362,12 @@ export default function Signup() {
             break;
 
           case "DUPLICATE_EMAIL":
-            nextErrors.email = "이미 가입된 이메일이에요";
+            nextErrors.email = (
+              <>
+                이미 가입된 이메일이에요 <Link to="/login">로그인</Link> 또는{" "}
+                <Link to="/password-reset">비밀번호 찾기</Link>를 이용해주세요
+              </>
+            );
             break;
 
           default:
@@ -338,9 +388,13 @@ export default function Signup() {
     }
   };
 
-  const fieldClass = (key, success = false) =>
+  const fieldClass = (key, success = false, invalid = false) =>
     `${styles.field} ${
-      submitted && errors[key] ? styles.invalid : success ? styles.valid : ""
+      invalid || (submitted && errors[key])
+        ? styles.invalid
+        : success
+          ? styles.valid
+          : ""
     }`;
 
   const errorMessage = (key) =>
@@ -359,12 +413,16 @@ export default function Signup() {
 
         <main className={styles.complete}>
           <span className={styles.completeIcon}>
-            <Check size={34} />
+            <CheckCircleIcon />
           </span>
 
           <h1>가입 신청이 완료되었어요</h1>
 
-          <p>운영진이 서류를 확인한 뒤 1~2일 안에 승인해드려요</p>
+          <p>
+            운영진이 서류를 확인한 뒤 1~2일 안에 승인해드려요
+            <br />
+            승인 결과는 <strong>{values.email.trim()}</strong>로 알려드릴게요
+          </p>
 
           <button
             type="button"
@@ -390,11 +448,10 @@ export default function Signup() {
           <span>모든 항목을 입력해주세요</span>
         </div>
 
-        {submitted && Object.keys(errors).length > 0 && (
-          <div className={styles.errorBanner}>
-            <AlertTriangle size={19} />
-            입력하지 않았거나 올바르지 않은 항목이 있어요 빨간색으로 표시된 칸을
-            확인해주세요
+        {hasMissing && (
+          <div className={styles.errorBanner} role="alert">
+            <AlertTriangle size={20} />
+            입력하지 않은 항목이 있어요 빨간색으로 표시된 칸을 확인해주세요
           </div>
         )}
 
@@ -408,6 +465,7 @@ export default function Signup() {
                   className={`${fieldClass(
                     "nickname",
                     nicknameStatus === "available",
+                    ["duplicate", "invalid"].includes(nicknameStatus),
                   )} ${styles.nicknameField}`}
                 >
                   <input
@@ -448,6 +506,12 @@ export default function Signup() {
               {nicknameStatus === "invalid" && (
                 <p className={styles.errorText}>
                   2~10자의 한글·영문·숫자만 쓸 수 있어요 (특수문자·공백 불가)
+                </p>
+              )}
+
+              {nicknameStatus === "error" && (
+                <p className={styles.errorText}>
+                  중복 확인에 실패했어요 잠시 후 다시 시도해주세요
                 </p>
               )}
 
@@ -559,12 +623,12 @@ export default function Signup() {
                   >
                     {values.password ? (
                       rules[key] ? (
-                        <Check size={13} />
+                        <CircleCheck size={16} />
                       ) : (
-                        <X size={13} />
+                        <CircleX size={16} />
                       )
                     ) : (
-                      <span className={styles.dot}>◦</span>
+                      <Circle size={12} className={styles.dot} />
                     )}
 
                     {label}
@@ -581,7 +645,7 @@ export default function Signup() {
               <div
                 className={fieldClass(
                   "confirm",
-                  submitted && !errors.confirm && !!values.confirm,
+                  passwordsMatch && !errors.confirm,
                 )}
               >
                 <input
@@ -604,7 +668,7 @@ export default function Signup() {
                 </button>
               </div>
 
-              {submitted && !errors.confirm && values.confirm && (
+              {passwordsMatch && !errors.confirm && (
                 <p className={styles.successText}>비밀번호가 일치해요</p>
               )}
 
@@ -621,6 +685,7 @@ export default function Signup() {
                   className={`${fieldClass(
                     "file",
                     !!file && !fileError,
+                    !!fileError,
                   )} ${dragging ? styles.dragging : ""}`}
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -713,7 +778,7 @@ export default function Signup() {
 
           <button
             type="submit"
-            className={styles.submitButton}
+            className={`${styles.submitButton} ${allValid ? styles.ready : ""}`}
             disabled={loading}
           >
             가입 신청하기
